@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1876-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.11.28-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1893-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.11.29-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,44 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-11-27
+* `training` `RL` `kernel` [Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch](http://arxiv.org/abs/2611.37869v1)
+  > **TL;DR**: Addresses training collapse in LLM reinforcement learning due to floating-point non-associativity in parallel reductions. Proposes Unimatch, which uses structural and arithmetic elimination to ensure bitwise-consistent token probabilities. Achieves stable training with 0.98-1.04x step time overhead, preventing collapse.
+* `serving` [ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks](http://arxiv.org/abs/2611.37708v1)
+  > **TL;DR**: Presents ServeCast, a performance model to predict LLM serving throughput and latency under load. It uses microbenchmarks to calibrate timing coefficients and enables cross-model performance prediction without re-profiling. Reduces mean absolute percentage error for TTFT prediction to 11.9%, outperforming the Vidur simulator.
+* `training` `storage` `kernel` [Anatomy of a Data Pipeline in Deep Learning Training](http://arxiv.org/abs/2611.37532v1)
+  > **TL;DR**: Analyzes the performance and bottlenecks of deep learning training data pipelines across different domains. Uses empirical evaluation of PyTorch pipelines on H100 GPUs to quantify latency contributions. Finds storage accounts for ≤7% of batch latency, while decoding can be up to 83% of latency in medical imaging.
+* `kernel` `serving` `hardware` [GPUFREELINSCALELLM: Architecting Memory Hierarchy for Scalable LLM Inference on SIMD Multicores](http://arxiv.org/abs/2611.37426v1)
+  > **TL;DR**: Proposes LinScaleLLM, a memory hierarchy and prefetching strategy for SIMD multicores to accelerate LLM inference kernels (MVM/MMM). It uses a latency-aware L2 prefetcher (D12/K1) to reduce miss rates to ~3.3% and achieves a 114x speedup for Llama3.21B decode on 64 cores compared to a single scalar baseline.
+* `training` `RL` `MoE` [Pacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration](http://arxiv.org/abs/2611.37166v1)
+  > **TL;DR**: Addresses the problem of stragglers and resource idleness in long-horizon agentic RL training. Proposes Pacemaker, a co-orchestration framework with dynamic admission, group-priority scheduling, and resource allocation. Achieves 1.30x-1.84x throughput speedup over baselines.
+* `RL` `multi-modal` [FedRCA: Rank-Conjugate Adaptation for Heterogeneous-Rank Federated LoRA](http://arxiv.org/abs/2611.37101v1)
+  > **TL;DR**: Investigates how to federate LoRA fine-tuning with clients using different ranks without breaking function-space alignment. Proposes FedRCA, which uses a spectral anchor to ensure a common origin for heterogeneous clients. Achieves higher accuracy (e.g., +0.3-3.3%) over baselines across models and datasets.
+* `serving` `agent` `scheduling` [Presage: Server-Aware Configuration and Predictive Scheduling for LLM Agent Serving](http://arxiv.org/abs/2611.36851v1)
+  > **TL;DR**: Proposes Presage, a system for serving LLM agent workflows. It features server-aware configuration selection and predictive scheduling that forecasts remaining service times and model demand. Achieves 10.4-97.1% lower latency and 3.1-80.3% higher quality over baselines.
+* `serving` `kernel` `quantization` [Accelerating Token-and-Duration Transducer ASR Inference: A Production Case Study of Parakeet TDT 0.6B](http://arxiv.org/abs/2611.36848v1)
+  > **TL;DR**: Optimizes inference for a 0.6B parameter speech recognition model. Proposes a stage-specific engine using FP8 encoding, persistent kernels, and overlapping computations to accelerate decoding. Achieves 14x higher throughput and 8.9x lower energy consumption vs. a TensorRT baseline.
+
+### 2026-11-26
+* `serving` `networking` [Mind the Gap: Minimizing Bubbles in Pipeline-Parallel LLM Serving](http://arxiv.org/abs/2611.36722v1)
+  > **TL;DR**: Addresses pipeline bubbles degrading throughput in pipeline-parallel LLM serving. Proposes Headway, a co-optimization system that jointly schedules chunk sizes, draft lengths, and admission control under latency constraints. Achieves up to 32.6% higher token throughput compared to SOTA systems.
+* `multi-modal` `offloading` `serving` [EviCastKV: Query-Conditioned Multimodal KV Cache Compression](http://arxiv.org/abs/2611.36649v1)
+  > **TL;DR**: Proposes EviCastKV, a query-conditioned KV cache compression method for multimodal LLMs that uses exact-retention policies. It reduces storage and latency while preserving quality, achieving 19.65% lower mean request time and a CIDEr score improvement from 107.84 to 111.48.
+* `training` `kernel` [Memory-Aware Scheduling of Large Task Graphs](http://arxiv.org/abs/2611.36304v1)
+  > **TL;DR**: This paper addresses memory-efficient scheduling for large-scale task graphs, common in AI training. It proposes a polynomial-time algorithm that maintains memory consumption guarantees. For LLM training graphs with up to 115k tasks, it achieves 1.10x speedup over manual schedules while using only 3.62% more memory.
+* `agent` `serving` `offloading` [Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving](http://arxiv.org/abs/2611.36233v1)
+  > **TL;DR**: Proposes Barter, a serving system for tool-using LLM agents that trades off KV cache retention against workflow progress. It makes joint decisions on request scheduling and state reclamation, reducing P90 job completion time by up to 19.5% compared to a baseline.
+* `training` `scheduling` `networking` [Chase: Arbitrage-Aware Scheduling for Geo-Distributed AI Infrastructure](http://arxiv.org/abs/2611.36086v1)
+  > **TL;DR**: Presents Chase, a geo-distributed scheduler that reduces AI workload energy costs by arbitraging electricity price variations across regions and time. It uses a two-stage planner with long-term and near-real-time horizons. Cuts energy costs by 27-35% on volatile markets.
+* `serving` `agent` `storage` [TokenSimV3: Full-Stack Simulation for Agentic LLM Serving and Hardware-Software Co-Design](http://arxiv.org/abs/2611.35704v1)
+  > **TL;DR**: Presents TokenSimV3, a full-stack simulator for multi-node agentic LLM serving, modeling distributed communication and a three-tier KV Cache hierarchy. It uses sparse measurements and scaling laws for extrapolation, achieving prediction errors of 7.1%-9.9% for throughput while running 57x faster than existing simulators.
+* `serving` `edge` `networking` [AsterMind V1: Exploring Space Intelligence](http://arxiv.org/abs/2611.35599v1)
+  > **TL;DR**: Addresses how to evaluate LLM inference deployment on low Earth orbit satellite constellations. Proposes AsterMind, a simulation framework that jointly models orbital dynamics, computation, and communication. Enables analysis of end-to-end request execution for ground users under real-world orbital constraints.
+* `serving` `kernel` [Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU](http://arxiv.org/abs/2611.35587v1)
+  > **TL;DR**: Presents a tree speculative decoding method for static-graph NPUs with fixed input shapes and pre-compiled KV cache. The system packs repair and tree rows into a single call using rotary tables and a watermark rule, achieving a 13.2% speedup over a linear baseline and reducing energy per token by 11.1%.
+* `serving` `training` `quantization` [SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches](http://arxiv.org/abs/2611.35534v1)
+  > **TL;DR**: Addresses the memory bottleneck of caching hidden states for offline training of speculative decoding drafters. Proposes SpecZip, which compresses caches using PCA-based quantization with bit allocation by variance and architectural adjustments to maintain model performance. Achieves 16x compression (2.2-3.4TB vs. 34-55TB) while retaining 99-101% of original acceptance length.
+
 ### 2026-11-25
 * `serving` `MoE` `quantization` [PipeAxes: Decoupling Compute and Communication Granularities for Pipeline-Parallel LLM Serving](http://arxiv.org/abs/2611.34615v1)
   > **TL;DR**: Proposes PipeAxes, a pipeline-parallel LLM serving system that decouples compute and communication granularities. It uses layer-wise prefill slicing, fused Hadamard-INT4 compression, and latency-aware scheduling. Achieves 512 ms p95 TTFT (vs. 129.8 s baseline) in a mixed 64K-context workload.
