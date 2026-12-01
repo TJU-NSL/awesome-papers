@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1893-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.11.29-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1900-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.11.30-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,24 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-11-29
+* `serving` `networking` `offloading` [AstraLLM: Serving Multi-Turn LLM Sessions Across Orbital Data-Center Satellites](http://arxiv.org/abs/2611.40049v1)
+  > **TL;DR**: Addresses the challenge of serving multi-turn LLM conversations across drifting orbital data-center satellites. Proposes AstraLLM, a scheduler that jointly selects serving satellites and KV-cache actions by pricing GPU and network congestion. Reduces mean TTFT by 2.5x compared to the strongest baseline.
+* `serving` `offloading` `kernel` [SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding](http://arxiv.org/abs/2611.39543v1)
+  > **TL;DR**: Presents SplitVerify, a CPU-GPU speculative verification method to reduce PCIe transfer bottlenecks for long-context LLM inference. Partitions attention computation between CPU and GPU for offloaded KV cache using a cost model. Achieves up to 4.3x higher throughput versus baselines.
+* `serving` `offloading` `kernel` [FastDC: Efficient Execution of Hallucination Detection and Correction for Large Language Models](http://arxiv.org/abs/2611.39311v1)
+  > **TL;DR**: Addresses the high cost and latency of sampling-based hallucination detection and correction pipelines. Proposes FastDC, a system sharing computation across identical prefixes and using speculative candidates for verification. Achieves 1.55x throughput speedup for short answers and reduces mean job completion time by 34.4%.
+* `training` `networking` [Performance Analysis of Distributed Training with Ring AllReduce](http://arxiv.org/abs/2611.39177v1)
+  > **TL;DR**: Analyzes the root cause of GPU underutilization in distributed training, focusing on synchronization randomness in Ring AllReduce. Models the system as a Stochastic Petri Net and a TASEP to derive idle probability and completion time distributions. Shows that the long-run idle probability for homogeneous workers converges to 50%.
+
+### 2026-11-28
+* `training` `networking` `quantization` [A Link Budget for Learning: What Multi Datacenter Training Needs from Long Haul Fiber](http://arxiv.org/abs/2611.39038v1)
+  > **TL;DR**: Investigates the network requirements for multi-datacenter LLM training over long-haul fiber. Proposes a link budget analysis by training models through a simulated coherent link with quantization. Achieves a 3.0x higher update rate per wavelength by using 5-bit instead of 16-bit values.
+* `edge` `agent` `serving` [SmartIntent: A Serverless Edge Intelligence Architecture with Local LLMs for Building Automation](http://arxiv.org/abs/2611.38743v1)
+  > **TL;DR**: Presents SmartIntent, a serverless edge architecture using fine-tuned local LLMs for structured intent generation in building automation. System includes deterministic checks and orchestration. Qwen3.5-4B+LoRA improves valid-output rate by 10.0--14.9 percentage points while reducing energy by 5.2--18.4%.
+* `serving` `kernel` [AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding](http://arxiv.org/abs/2611.38572v1)
+  > **TL;DR**: Seeks to adapt speculative decoding tree configurations for LLMs to varying serving conditions like request rate. Proposes AdaTree, which predicts model execution times using decision trees to select optimal configurations. Achieves higher throughput than static tree-based decoding across diverse workloads.
+
 ### 2026-11-27
 * `training` `RL` `kernel` [Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch](http://arxiv.org/abs/2611.37869v1)
   > **TL;DR**: Addresses training collapse in LLM reinforcement learning due to floating-point non-associativity in parallel reductions. Proposes Unimatch, which uses structural and arithmetic elimination to ensure bitwise-consistent token probabilities. Achieves stable training with 0.98-1.04x step time overhead, preventing collapse.
