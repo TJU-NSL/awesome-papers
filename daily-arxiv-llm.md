@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1900-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.11.30-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1909-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.01-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,26 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-01
+* `training` `networking` `quantization` [Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD](http://arxiv.org/abs/2612.02170v1)
+  > **TL;DR**: Analyzes the robustness and optimality of SignSGD's 1-bit gradient compression for distributed ML training. Proves majority vote aggregation is optimally Byzantine fault tolerant for f < n/2 adversaries. Establishes robustness coefficient κ* and convergence guarantees under standard assumptions.
+* `training` `MoE` `networking` [Distributed MoE Pretraining with DiLoCo: Routing Stability Under Infrequent Synchronization](http://arxiv.org/abs/2612.01273v1)
+  > **TL;DR**: This paper investigates the stability of Mixture-of-Experts (MoE) models trained with the low-communication DiLoCo method. It evaluates the impact of different synchronization intervals and strategies across model components. The key finding is that syncing MoE layers less often than shared layers increases validation loss by up to 0.95.
+* `serving` `sparse` `kernel` [AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k](http://arxiv.org/abs/2612.01233v1)
+  > **TL;DR**: Reduces prefill latency and memory usage in long-context LLM inference by proposing AttnEx, a system that allocates sparse attention heads per-layer and fuses scoring with exact top-k selection. Achieves up to 1.76x speedup in time to first token at 1M tokens.
+* `training` `MoE` `offloading` [Preserving Optimizer Updates When Experts Move in MoE Training](http://arxiv.org/abs/2612.01222v1)
+  > **TL;DR**: Addresses optimizer state inconsistencies when experts are migrated in MoE training. Proposes a method to preserve token order and gradient write timing, computing FP32 partial sums on new expert owners. Reduces complete-update time by 3.84% compared to native NCCL.
+* `serving` `agent` `storage` [ForkTide: Lineage-Aware Placement for Branching Code-Agent Sandboxes](http://arxiv.org/abs/2612.01191v1)
+  > **TL;DR**: Addresses resource contention for parallel code-agent sandboxes by proposing ForkTide, a lineage-aware placement system with an incremental restore runtime and multi-stage planner. Achieves 36.5-45.5% lower P95 latency than baseline placements with only 7.6-9.5% additional bytes transferred.
+* `agentic` `GUI` `multi-modal` [HPC Navigator: A Researcher's App for Using Shared GPU Clusters with AI Agents](http://arxiv.org/abs/2612.00960v1)
+  > **TL;DR**: Develops a GUI application to help researchers use AI agents on shared GPU clusters safely. HPC Navigator provides verified commands, enforces rules, and logs all actions, requiring human approval for large jobs. A case study on a production cluster estimates the GPU-hours protected from common job failures.
+* `training` `networking` [ASHE: Asynchronous Stage-owned Heterogeneous Elastic-averaging for Pipeline-Parallel Training](http://arxiv.org/abs/2612.00764v1)
+  > **TL;DR**: Addresses pipeline-parallel training on structurally heterogeneous clusters. Proposes ASHE, an asynchronous elastic-averaging system that operates on pipeline-stage components via a shared RDMA parameter store. Trains on a full 32-GPU heterogeneous cluster where a baseline uses only 24, and sustains 1.5-1.9x higher throughput.
+* `serving` `video` [RONDO: Segment-Level Continuous Batching for Multi-Tenant Flow-VLA Serving](http://arxiv.org/abs/2612.00673v1)
+  > **TL;DR**: Investigates efficient multi-tenant serving for Flow-VLA models with variable-length denoising trajectories. Proposes RONDO, a segment-level continuous batching framework with resumable execution and dynamic bucketing to reduce scheduling overhead. Reduces serving latency by up to 73.5% and achieves 9.4x higher task completion over baselines.
+* `agent` `serving` `training` [Copula: Sound Sharing of Stochastic Nodes Across Runs of Agentic Systems](http://arxiv.org/abs/2612.00629v1)
+  > **TL;DR**: Addresses computational cost when rerunning stochastic agentic systems. Proposes Copula, a cache that intelligently shares random node outputs between runs based on experimental design to control variance. Reduces tokens and CPU costs by 34-69% in A/B tests and code repair while maintaining result quality.
+
 ### 2026-11-29
 * `serving` `networking` `offloading` [AstraLLM: Serving Multi-Turn LLM Sessions Across Orbital Data-Center Satellites](http://arxiv.org/abs/2611.40049v1)
   > **TL;DR**: Addresses the challenge of serving multi-turn LLM conversations across drifting orbital data-center satellites. Proposes AstraLLM, a scheduler that jointly selects serving satellites and KV-cache actions by pricing GPU and network congestion. Reduces mean TTFT by 2.5x compared to the strongest baseline.
