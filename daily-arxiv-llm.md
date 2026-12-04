@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1916-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.02-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1928-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.03-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,32 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-03
+* `serving` `agentic` [Pegasus: Probabilistic Performance Guarantees for On-Demand Provisioning of Service Compositions](http://arxiv.org/abs/2612.06197v1)
+  > **TL;DR**: Presents Pegasus, a framework for providing probabilistic performance guarantees for on-demand service compositions without full deployment. Uses Gaussian Processes for per-service execution time and queuing theory for end-to-end composition. Achieves P95 latency bounds at a median of 1.97x the measured value.
+* `serving` `offloading` `sparse` [XPool: A Zero-Redundancy, Near-Zero-Overhead Multi-Tier KV Pool for Sparse-Attention LLM Serving](http://arxiv.org/abs/2612.05921v1)
+  > **TL;DR**: Addresses the inefficiency of GPU-as-Cache KV offloading by proposing XPool, a zero-redundancy multi-tier KV pool that eliminates duplicate storage and uses a token-level manager with pause-gated PCIe transfers. Increases throughput by up to 62.6% and active batch size by 3.44x over GPU-only serving.
+* `training` `agent` [HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training](http://arxiv.org/abs/2612.05885v1)
+  > **TL;DR**: Presents HyperInfraRSI, an agent-driven system that recursively optimizes distributed training configurations using performance traces. The planning agent proposes changes, while a controller verifies gains without profiling. Achieved a 5.69x increase in MFU (from 6.41% to 36.44%) for Qwen3.5-9B training on eight dies.
+* `serving` `kernel` `agentic` [RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement](http://arxiv.org/abs/2612.05815v1)
+  > **TL;DR**: Addresses the problem of fast, safe code updates in LLM serving engines during recursive self-improvement by autonomous agents. Proposes RSInfer, which decouples stateless logic from state via a microkernel and uses typed GPU bindings with transaction protocols. Achieves code edits in 1.00-2.22 s, 32x-99x faster than vLLM/SGLang restarts.
+* `kernel` `training` [TensorLean: Formal Verification of Production GPU Kernels](http://arxiv.org/abs/2612.05654v1)
+  > **TL;DR**: Presents TensorLean, a framework for formal verification of production GPU kernels against tensor-level specifications. Uses symbolic happens-before graphs and SMT solvers to prove data-race freedom and functional correctness. Verified 1,178 out of 2,078 kernel instances, uncovering 66 unique bugs.
+* `serving` `kernel` [Toward an Adaptive Optimizer for Generative Inference with Large Language Models](http://arxiv.org/abs/2612.05420v1)
+  > **TL;DR**: Proposes an adaptive, state-dependent optimizer for generative LLM inference to automate system tuning. Introduces a logical-physical abstraction to map logical execution plans to cost-optimized physical realizations. Aims to automate composition of optimizations like memory, compute, and scheduling that are currently hand-tuned.
+* `serving` `kernel` [Layer-first Prefix KV Cache Loading for Low-latency Inference on Huawei CloudMatrix](http://arxiv.org/abs/2612.05370v1)
+  > **TL;DR**: Addresses the bottleneck of host-to-device KV cache transfer in LLM serving. Proposes a layer-first cache layout and fine-grained AIV operations on Huawei CloudMatrix to overlap transfer and compute. Reduces P50 warm-start TTFT by 11.4% for a 32B model.
+* `serving` `video` `kernel` [Reflex: Serving Interactive World Models in Real Time](http://arxiv.org/abs/2612.05223v1)
+  > **TL;DR**: Investigates how to serve interactive video generation models with low latency and continuous playback. Proposes Reflex, a system combining elastic runtime execution with real-time scheduling, featuring GPU borrowing and in-place KV cache rollback. Achieves up to 65.3% reduction in time to action.
+* `offline` `serving` `networking` [xInfer: Elastic Parallelism and Load Balancing for Long-Tail Offline LLM Inference](http://arxiv.org/abs/2612.05145v1)
+  > **TL;DR**: Proposes xInfer, a system for long-tail offline LLM inference that addresses load imbalance and low arithmetic intensity. It features runtime parallelism switching based on a performance model and a distributed overflow queue for load balancing. Achieves up to 1.49x speedup over vLLM.
+* `agent` `serving` `edge` [System-Level Pipeline Architectures for Eliminating Inference and Data Redundancy in Autonomous Robots](http://arxiv.org/abs/2612.04953v1)
+  > **TL;DR**: Surveys system-level pipeline architectures to reduce inference and data redundancy in autonomous robots. Classifies methods for scheduling, reuse, and execution to avoid redundant VL/ VLA model computations. Highlights efficiency gains dependent on latency, task performance, and hardware.
+* `agent` `serving` `offline` [ShadowTool: Advancing Serverless Workflows Ahead of Agent Decisions](http://arxiv.org/abs/2612.04925v1)
+  > **TL;DR**: Presents ShadowTool, a runtime that reduces LLM agent interaction latency and cost by predicting and executing tool dependencies ahead of agent requests. It speculatively advances computation steps to pre-compute results, reducing mean task time by 47.1% and token consumption by 72.9% over serial ReAct.
+* `training` `MoE` `sparse` [ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains](http://arxiv.org/abs/2612.04762v1)
+  > **TL;DR**: Presents ScaleWeave, a unified 2D scaling framework to improve training efficiency in large, high-bandwidth GPU clusters. It introduces novel 2D parallelism (including 2D ETP for MoE models) and runtime optimizations. Achieves up to 1.53x higher throughput and 40.6% lower iteration time on a 64-GPU system.
+
 ### 2026-12-02
 * `kernel` `serving` `quantization` [Lightning Context Parallel](http://arxiv.org/abs/2612.04363v1)
   > **TL;DR**: Proposes Lightning Context Parallel (LCP), a kernel-level optimization that fuses communication into FlashAttention-4 for efficient long-sequence attention. It eliminates separate collectives and layout copies by using spare warps for data transfer. Achieves up to 1.39x kernel speedup and up to 35% latency reduction in transformer forward passes.
