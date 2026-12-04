@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1909-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.01-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1916-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.02-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,22 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-02
+* `kernel` `serving` `quantization` [Lightning Context Parallel](http://arxiv.org/abs/2612.04363v1)
+  > **TL;DR**: Proposes Lightning Context Parallel (LCP), a kernel-level optimization that fuses communication into FlashAttention-4 for efficient long-sequence attention. It eliminates separate collectives and layout copies by using spare warps for data transfer. Achieves up to 1.39x kernel speedup and up to 35% latency reduction in transformer forward passes.
+* `serving` [Cadence: Regulating the Speculation Externality in LLM Serving](http://arxiv.org/abs/2612.04294v1)
+  > **TL;DR**: Addresses the performance variability problem in speculative decoding where slow requests regress. Proposes Cadence, a per-step controller that caps delay per request and uses a utility function to select draft tokens. Cuts regression rate from 31.4% to 0.53% while increasing throughput 1.26x over baseline SD.
+* `edge` `networking` `serving` [Feed the Hungriest Robot First, but Not All at Once: De-synchronising Uploads for Robot Fleets Sharing Wi-Fi and an Edge GPU](http://arxiv.org/abs/2612.03963v1)
+  > **TL;DR**: Examines how to coordinate observation uploads for robot fleets sharing Wi-Fi and an edge GPU without causing network congestion. Proposes a channel-aware scheduler that staggers uploads and uses slack-based selection. Reduces upload overlap to 0-13% and achieves zero starvation for 8 robots, delivering control chunks within 133ms for 90% of steps.
+* `MoE` `networking` `serving` [MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters](http://arxiv.org/abs/2612.03838v1)
+  > **TL;DR**: Addresses performance collapse in distributed LLM inference on commodity Apple clusters. Presents MiniMesh, a runtime with a dual-fabric ring topology, speculative verification, and GPU DVFS management. Achieves 2.64x higher throughput (9.35 tok/s vs. baseline) for a 27B model while reducing GPU energy per token by 41.6%.
+* `serving` `multi-modal` `kernel` [WeaveLayer: A General-Purpose Inference Framework Designed to Be Built by Coding Agents](http://arxiv.org/abs/2612.03253v1)
+  > **TL;DR**: Presents a general-purpose inference framework, WeaveLayer, designed to be built and maintained by coding agents. It features a model-agnostic runtime where models are composed of self-contained Ops, treating AI as a compiler. Achieves up to 144% higher median throughput per GPU than vLLM in aggregated serving.
+* `serving` `kernel` `quantization` [Strassen-Winograd Matrix Multiplies and Apple Silicon: Two Fast Things That Go Fast Together](http://arxiv.org/abs/2612.03052v1)
+  > **TL;DR**: Investigates how to accelerate the prefill phase in LLM serving on Apple Silicon. Proposes DropKS, a wrapper that uses a Strassen-Winograd algorithm and operator fusion to optimize matrix multiplication kernels for quantized LLMs. Reduces time-to-first-token by 8.5-20% on 4-bit and 8-bit models.
+* `serving` `kernel` [Multi-Signal Internal-State Online Quality Monitoring for LLM Serving](http://arxiv.org/abs/2612.03021v1)
+  > **TL;DR**: Proposes MISO, a system for efficient multi-signal internal-state monitoring during LLM serving. Compiles and executes monitor CUDA kernels per observation instead of per probe to share activations. Adds only 0.4% median TPOT overhead vs. 8.6-13.4% for in-graph kernels.
+
 ### 2026-12-01
 * `training` `networking` `quantization` [Robust Binary-Compressed Communication in Distributed Learning and the Optimality of SignSGD](http://arxiv.org/abs/2612.02170v1)
   > **TL;DR**: Analyzes the robustness and optimality of SignSGD's 1-bit gradient compression for distributed ML training. Proves majority vote aggregation is optimally Byzantine fault tolerant for f < n/2 adversaries. Establishes robustness coefficient κ* and convergence guarantees under standard assumptions.
