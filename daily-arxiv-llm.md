@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1928-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.05-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1934-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.06-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,20 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-04
+* `serving` `offloading` `agentic` [CENT$: Cost-Efficient Token Serving at Scale](http://arxiv.org/abs/2612.07902v1)
+  > **TL;DR**: Addresses the high cost of KV caching for agentic LLM inference. Introduces CENTS, a system that co-designs CXL-hybrid memory hardware and software to manage a terabyte-scale shared KV pool with efficient GPU transfers. Achieves 75.5-95.2% of DRAM-only throughput and up to 2.04× higher throughput than SSD-backed caching.
+* `serving` `offloading` [What a KV-Cache Trace Must Preserve for Replay](http://arxiv.org/abs/2612.07778v1)
+  > **TL;DR**: Investigates what minimal KV-cache trace information is needed for exact replay. Proposes encoding only parent reference and fresh-block count per request to reconstruct KV-cache identity states. Achieves 10-26% fewer compressed identity bytes compared to an exact sorted trie representation.
+* `serving` `offloading` `quantization` [Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving](http://arxiv.org/abs/2612.07603v1)
+  > **TL;DR**: Addresses the memory inefficiency of serving hybrid language models with recurrent state. Proposes StateTier, which maintains a single full-precision running state per request and compresses resting/cached states to int8. Achieves up to 2.2x higher throughput compared to exact state caching without accuracy loss.
+* `serving` `offloading` [DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving](http://arxiv.org/abs/2612.07221v1)
+  > **TL;DR**: Proposes DepthPivot, a system that moves the prefill-decode handoff boundary to an intermediate layer to dynamically balance load between GPU pools. It uses an online controller and decode-side scheduler to split requests. Improves SLO attainment by up to 44 percentage points over baselines.
+* `kernel` `training` `MoE` [WeaveProfiler: Automated Intra-Kernel GPU Profiling for Modern AI Workloads](http://arxiv.org/abs/2612.06990v1)
+  > **TL;DR**: Presents WeaveProfiler, an automated, low-overhead intra-kernel GPU profiler for complex AI kernels. Uses deterministic probe injection and validation to generate per-warp timelines, pairing async operations with their waits. Achieves 2.9% median overhead and guided a 1.47x speedup on an 8xH100 MoE kernel.
+* `training` `networking` `kernel` [The Rank-Provenance Gap: Silent Remapping and Its Cost in Distributed LLM Training](http://arxiv.org/abs/2612.06664v1)
+  > **TL;DR**: Investigates rank assignment mismatches in distributed LLM training which silently degrade performance. Measures the performance impact of different rank-to-host mappings on AllGather bandwidth and step time. A chassis-contiguous rank order reduced step time by 12.3% compared to a suboptimal historical default.
+
 ### 2026-12-03
 * `serving` `agentic` [Pegasus: Probabilistic Performance Guarantees for On-Demand Provisioning of Service Compositions](http://arxiv.org/abs/2612.06197v1)
   > **TL;DR**: Presents Pegasus, a framework for providing probabilistic performance guarantees for on-demand service compositions without full deployment. Uses Gaussian Processes for per-service execution time and queuing theory for end-to-end composition. Achieves P95 latency bounds at a median of 1.97x the measured value.
