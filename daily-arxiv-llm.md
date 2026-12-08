@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1934-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.06-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1960-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.07-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,64 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-07
+* `training` `offloading` `kernel` [StayPut: Activation Offloading on CPU--GPU Superchips Under Write-Out, CPU and Read-Back Limits](http://arxiv.org/abs/2612.11707v1)
+  > **TL;DR**: Investigates activation offloading constraints for Transformer training on CPU-GPU superchips. Proposes StayPut, a system that jointly optimizes write-out scheduling, activation recomputation, and optimizer state placement. Achieves up to 4.0x longer sequence training than recomputation alone, retaining 97.7-100% throughput.
+* `kernel` `serving` `quantization` [Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill](http://arxiv.org/abs/2612.11674v1)
+  > **TL;DR**: Optimizes prefills in agentic LLM serving where new tokens are appended to a cached context. Presents Sieve, a sparse attention GPU kernel that lazily converts FP8 KV cache entries to BF16 only if read, hiding conversion costs. Achieves 1.43x speedup on append-only prefill steps.
+* `serving` `kernel` `hardware` [SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors](http://arxiv.org/abs/2612.11575v1)
+  > **TL;DR**: Proposes SamePath, a system for achieving bit-identical deterministic LLM inference across GPU generations and vendors by enforcing invariant arithmetic operation order. Retains 60-81% of non-deterministic throughput within a GPU family and up to 55% across vendors.
+* `serving` `training` `kernel` [Armil: Verifiable Recursive Self-Improvement of AI Infrastructure](http://arxiv.org/abs/2612.11567v1)
+  > **TL;DR**: Presents Armil, a system for verifiable recursive self-improvement where an LLM optimizes its own execution kernels and runtimes. The key is independent operator verification before promoting changes. Achieved a 10.17x throughput increase in serving and a 1.61x speedup in training workloads while preserving correctness.
+* `training` `kernel` [MGraph: A Multi-Level Graph-Based System for Observing, Diagnosing, and Simulating Large-Scale LLM Training](http://arxiv.org/abs/2612.11421v1)
+  > **TL;DR**: Addresses the difficulty in observing and diagnosing performance bottlenecks in large-scale distributed LLM training. Proposes MGraph, a system that unifies lightweight runtime observability with multi-level dependency-graph modeling for bottleneck analysis and simulation. Deployment raised per-GPU effective TFLOPs by over 15%.
+* `agent` `serving` [A Sovereign LLM Agent for Natural-Language Queries over a Wearable Analytics Platform](http://arxiv.org/abs/2612.11377v1)
+  > **TL;DR**: Presents a sovereign LLM agent system for querying clinical wearable data via natural language. The architecture uses a tool-calling LLM orchestrated by an agent platform to securely access on-premises analytics, with inference run on institutional infrastructure. The system was validated in a functional end-to-end test.
+* `serving` `hardware` [Estimating the Energy of LLM Inference Services on Unmeasured GPUs](http://arxiv.org/abs/2612.11374v1)
+  > **TL;DR**: Presents WattGPU+, a model to predict power, latency, and serving capacity for LLM inference on unmeasured GPUs from public specs. Enables energy and emission estimates for services. Achieves 11.0% median error in estimating weekly service energy, 3x lower than baselines.
+* `training` `RL` `agent` [SandWeaver: A Workload-aware Sandbox Service for Post-training Coding Agents](http://arxiv.org/abs/2612.11230v1)
+  > **TL;DR**: Addresses inefficiency in provisioning CPU sandboxes for RL-based post-training of coding agents. Proposes SandWeaver, a workload-aware service that decouples interactive and verification tasks for dynamic resource allocation. Achieves 34-78% higher end-to-end throughput per dollar compared to baseline systems.
+* `serving` `offloading` [SALT: Fail-Fast Session Admission for Prefix-Cached LLM Serving under Overload](http://arxiv.org/abs/2612.11196v1)
+  > **TL;DR**: Proposes SALT, a fail-fast session admission controller for vLLM to prevent service collapse under overload by budgeting KV-cache usage per session with online learning. In overloads, SALT improves goodput by 6.7x over vLLM and admits 2.5-3.4x more sessions within latency objectives compared to parking schedulers.
+* `scheduling` [The Dynamic DRF Family: Rollback, Catch-up, and Precomputed Allocation](http://arxiv.org/abs/2612.10904v1)
+  > **TL;DR**: Proposes new dynamic scheduling algorithms (RDDRF, CDDRF, PDDRF) to achieve Dominant Resource Fairness for users with dynamic arrivals/departures. Key method involves heap-based or precomputed allocation to minimize task preemption. PDDRF with a 2% reserve reduced scheduler time and incurred fewer task stops than heap-based variants.
+* `training` `kernel` `multi-modal` [PD-Flow: Turning Parallel Dataflows into Kernel Holobionts for Unified Multimodal Model Training](http://arxiv.org/abs/2612.10676v1)
+  > **TL;DR**: Addresses underutilized concurrency in dual-stream unified multimodal model training. Proposes PD-Flow, a compiler/runtime that creates symbiotic kernel pairs (holobionts) for co-execution across intra-SM, inter-SM, and cross-device levels. Achieves average 1.26x end-to-end speedup over sequential execution.
+* `serving` `kernel` `MoE` [Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models](http://arxiv.org/abs/2612.10463v1)
+  > **TL;DR**: Presents Sillage, a serving framework for block-diffusion MoE LLMs, addressing repeated costs in denoising steps. It uses a freeze-aware CUDA-graph engine and an expert-parallel megakernel to eliminate host-device sync and MoE all-reduce. Achieves 2.8-4.2× speedup over SGLang for 16B models in offline inference.
+* `edge` `networking` `multi-modal` [End-Edge-Cloud Split Computing for LLMs, VLMs, VLAs, and Agentic AI: Systems, Orchestration, Challenges, and Emerging Directions](http://arxiv.org/abs/2612.10434v1)
+  > **TL;DR**: Surveys systems for splitting LLM, VLM, VLA, and agentic AI workloads across the end-edge-cloud continuum. Examines architectural and runtime mechanisms for joint decisions on model partitioning, functional decomposition, and orchestration. Analyzes trade-offs across computational placement, communication, and execution coordination.
+* `MoE` `networking` `training` [How Mixture-of-Experts (MoE) Workloads Shape Reconfiguration Timing in Optical Interconnects](http://arxiv.org/abs/2612.10301v1)
+  > **TL;DR**: Investigates how optical interconnect reconfiguration timing impacts Mixture-of-Experts model performance. Analyzes payload interruption budgets and proposes strategies to overlap receiver preparation with expert computation. Reports median interruption budgets ranging from 38 ns in decode to 221 μs in prefill at 400 Gb/s.
+* `MoE` `offloading` `kernel` [GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step](http://arxiv.org/abs/2612.10247v1)
+  > **TL;DR**: Presents a GPU-initiated CPU offload mechanism for MoE inference on Intel GPUs, analyzing performance pitfalls and optimizations. Key design uses device-side memory mapping and kernel-level task scheduling. Achieves 1.42-1.58x speedup over host-orchestrated baseline, reducing token latency from ~25ms to ~17ms.
+* `serving` `kernel` [SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors](http://arxiv.org/abs/2612.11575v1)
+  > **TL;DR**: Presents SamePath, a system for bit-identical deterministic LLM inference across GPU generations and vendors. The design enforces invariance so arithmetic operations are computed in the same order, independent of batching or scheduling. Retains 60-81% of non-deterministic throughput within a GPU family.
+
+### 2026-12-06
+* `serving` `agent` [FACT: High-throughput Constrained Decoding for Agent Function Call Serving via GPU Acceleration](http://arxiv.org/abs/2612.09790v1)
+  > **TL;DR**: Addresses low throughput in LLM serving for agent function calls using constrained decoding. Proposes FACT, a system that precompiles schemas into GPU-resident DFA tables for parallel constraint execution. Achieves a 2.02x average increase in tokens per second while maintaining 100% schema validity.
+* `kernel` `agentic` [OAK-Forge: Measuring and Mitigating Verdict Errors in AI-Infrastructure Agents](http://arxiv.org/abs/2612.09760v1)
+  > **TL;DR**: Presents OAK-Forge, a system to measure and mitigate errors in automated verdicts for AI-infrastructure agents tuning GPU kernels or models. It uses techniques like same-job interleaved pairing and hardened timing to reduce false kernel promotions from 11-14% to 2.1% and eliminate invalid quantization submissions.
+* `serving` `offloading` `sparse` [MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving](http://arxiv.org/abs/2612.09588v1)
+  > **TL;DR**: Investigates how to serve sparse attention LLMs by reducing KV cache pressure from long contexts. Proposes MFlashKV, a model-storage co-design with lookahead selection, compressed indexing, and GPU-driven SSD offloading. Achieves 1.5-1.8x higher throughput and 48-52% lower latency than Janus while maintaining accuracy.
+* `training` `kernel` `storage` [Preserving Attention Normalization and Atomic Forces in Graph-Parallel Equiformer](http://arxiv.org/abs/2612.09504v1)
+  > **TL;DR**: Proposes a graph-parallel training method for the Equiformer model that partitions graphs by destination atom to preserve normalization and force calculation. Achieves 4.06x higher multi-GPU training throughput and reduces peak GPU memory by 65.1% compared to baseline methods.
+* `kernel` `hardware` `serving` [BitAcc: An End-to-End High-Performance Processing-Near-Memory BitNet Decoding Accelerator](http://arxiv.org/abs/2612.09494v1)
+  > **TL;DR**: Proposes BitAcc, a processing-near-memory architecture for efficient inference of ternary LLMs by minimizing data movement. It uses hierarchical PEs executed near DRAM banks to compute weight-dependent projections. Improves decoding throughput by 3.14-10.87x over baselines and reduces time spent on off-chip data movement by 103x.
+
+### 2026-12-05
+* `offline` `agent` [SLIM: Synthesizing Bespoke Streaming Jobs under Guarded Invariants](http://arxiv.org/abs/2612.09179v1)
+  > **TL;DR**: Presents SLIM, a system that uses an LLM agent to synthesize specialized, lower-state streaming query jobs. The agent is grounded by state lower bounds and a multi-stage orchestrated pipeline that checks invariants. Synthesized jobs use 25x less CPU than stock Apache Flink for stateful queries.
+* `serving` `video` `diffusion` [TeleServe: Serving Interactive Action-Conditioned World Models for Fast Visual Responses](http://arxiv.org/abs/2612.08979v1)
+  > **TL;DR**: Proposes TeleServe, a streaming serving system for interactive, action-conditioned world models based on autoregressive diffusion transformers. Introduces techniques like slack-budgeting and decoupled denoising to optimize throughput and action-response latency. Achieves 1.07-1.57x higher throughput and 1.20-1.40x lower p95 latency compared to baselines.
+* `kernel` `edge` `quantization` [RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs](http://arxiv.org/abs/2612.08817v1)
+  > **TL;DR**: Proposes RegLUT, a register-blocked lookup kernel for batched ternary LLM inference on CPUs. It optimizes partial sum accumulation in vector registers to avoid L1 cache spilling. Achieves up to 2.97x speedup over llama.cpp's ternary kernel on mobile CPUs.
+* `agentic` `serving` `RL` [An AI-Native Multi-Agent Resource Provisioning Framework for Right-Sizing Agentic AI Workloads on Kubernetes](http://arxiv.org/abs/2612.08643v1)
+  > **TL;DR**: Addresses resource over-provisioning for agentic AI workloads on Kubernetes. Proposes KAIROS, a multi-agent plugin that right-sizes pods using source-code-based prediction and live monitoring with LLM-driven search. Saves 24.3% cluster energy and improves job throughput by 2.19x.
+* `edge` `serving` `offloading` [EdgeVisor: Breaking the Optimization Deadlock in Collaborative LLM Inference across Mobile Devices](http://arxiv.org/abs/2612.08632v1)
+  > **TL;DR**: Addresses the challenge of dynamic resource allocation for LLM inference on heterogeneous, volatile edge devices. Proposes EdgeVisor, a runtime with a Virtual Group abstraction and JIT orchestrator for dynamic plan recompilation. Achieves 1.65x higher throughput and reduces tail latency by 46-60%.
+
 ### 2026-12-04
 * `serving` `offloading` `agentic` [CENT$: Cost-Efficient Token Serving at Scale](http://arxiv.org/abs/2612.07902v1)
   > **TL;DR**: Addresses the high cost of KV caching for agentic LLM inference. Introduces CENTS, a system that co-designs CXL-hybrid memory hardware and software to manage a terabyte-scale shared KV pool with efficient GPU transfers. Achieves 75.5-95.2% of DRAM-only throughput and up to 2.04× higher throughput than SSD-backed caching.
