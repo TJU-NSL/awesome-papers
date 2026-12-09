@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1960-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.07-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1969-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.08-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,26 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-08
+* `serving` `storage` `networking` [Streaming Speech Generation over CXL Shared Memory](http://arxiv.org/abs/2612.13683v1)
+  > **TL;DR**: Addresses the high latency of streaming speech generation across hosts. Proposes OmniCXL, a shared-memory transport using a CXL memory pool with size-optimized buffers to replace RDMA. Reduces end-to-end latency by 42.8% and increases throughput by 98.8%.
+* `multi-modal` `edge` `serving` [ORBIT: Online Robust Battery-Aware Scheduling for Collaborative VLM Inference over Solar-Powered LEO Satellite Networks](http://arxiv.org/abs/2612.13674v1)
+  > **TL;DR**: Proposes ORBIT, an online scheduler for collaborative VLM inference across battery-constrained LEO satellites. Combines hardware profiling with Lyapunov optimization to control task admission, model tiering, and split execution under dynamic power and connectivity. On real traces, sustains 7B split model inference with 2.0% downtime while meeting a 5% SLA.
+* `kernel` `quantization` `hardware` [Blaze: Portable ML Compilation From Plain Loops for Humans and Agents](http://arxiv.org/abs/2612.13627v1)
+  > **TL;DR**: Proposes Blaze, a portable ML compiler that translates plain scalar loops into optimized native code for multiple hardware backends. It uses a declarative schedule language and extensive verification to generate efficient kernels. Achieves performance matching or exceeding specialized inference engines like torch.compile across diverse hardware without vendor libraries.
+* `serving` `offloading` [TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale](http://arxiv.org/abs/2612.13607v1)
+  > **TL;DR**: Proposes TraCT, a rack-scale LLM serving system that uses CXL shared memory for KV cache handoff and prefix reuse. Key design includes a two-tiered lock for mutual exclusion and a software-managed visibility protocol. Achieves 2.6x lower average TTFT and 1.9x higher goodput vs. LMCache.
+* `serving` `offloading` `diffusion` [dLLMSlice: Elastic SM Partitioning and Layer-Preemptible Refresh for Diffusion LLM Serving](http://arxiv.org/abs/2612.13541v1)
+  > **TL;DR**: Explores how to improve GPU utilization for diffusion LLM serving by mitigating blocking between iterative inference phases. Proposes dLLMSlice, which enables elastic GPU sharing via layer-preemptible refresh execution and an SM partitioning mechanism. Increases serving capacity by 7-30% while maintaining SLO attainment and incurring minimal overhead (<0.2%).
+* `serving` `multi-modal` `kernel` [OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams](http://arxiv.org/abs/2612.13518v1)
+  > **TL;DR**: Presents OverDrive, a system for low-latency, real-time serving of vision-language programs for autonomous driving. It uses a domain-specific language to describe programs and performs an offline search for optimized, faithful implementations. Achieves 1.5-1.9x speedup on driving programs and increases fresh trajectory time from 3% to 49-63%.
+* `MoE` `serving` `edge` [How Predictable Is Expert Routing in MoE Models?](http://arxiv.org/abs/2612.13265v1)
+  > **TL;DR**: Investigates the predictability of expert routing in MoE models for efficient inference. Develops a framework to predict expert activation across future decoding steps using information from past tokens. Achieves 12-14% reduction in decode time by pre-caching experts.
+* `MoE` `training` `kernel` [FacetMoE: Rethinking MoE Training for Fine-Grained Experts](http://arxiv.org/abs/2612.12992v1)
+  > **TL;DR**: Addresses the inefficiencies in training fine-grained MoE models where sparse communication becomes dense. Proposes FacetMoE, a system using AllGather/ReduceScatter to overlap communication and expert computation, plus optimized kernels for routing and MXFP8. Achieves up to 2.5x MoE layer speedup and 2.0x end-to-end training throughput.
+* `serving` `quantization` [Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations](http://arxiv.org/abs/2612.12468v1)
+  > **TL;DR**: Proposes certified rounding to ensure bit-identical LLM inference across different hardware and implementations. The method uses fast tensor-core arithmetic with rigorous error bounds, recomputing only a small fraction of outputs. Achieves identical bits across GPUs with only a 1.6-2.2x latency cost versus non-certified kernels.
+
 ### 2026-12-07
 * `training` `offloading` `kernel` [StayPut: Activation Offloading on CPU--GPU Superchips Under Write-Out, CPU and Read-Back Limits](http://arxiv.org/abs/2612.11707v1)
   > **TL;DR**: Investigates activation offloading constraints for Transformer training on CPU-GPU superchips. Proposes StayPut, a system that jointly optimizes write-out scheduling, activation recomputation, and optimizer state placement. Achieves up to 4.0x longer sequence training than recomputation alone, retaining 97.7-100% throughput.
