@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1969-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.08-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-1997-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.09-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,64 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-09
+* `serving` `training` `kernel` [MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](http://arxiv.org/abs/2612.15467v1)
+  > **TL;DR**: Presents MixLoop, a system for serving looped language models with heterogeneous compute budgets. Combines depth-specific low-rank adapters with a loop-level scheduler and depth-aware memory manager. Achieves up to 2.36x higher throughput than prior serving systems.
+* `training` `MoE` `kernel` [DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training](http://arxiv.org/abs/2612.15224v1)
+  > **TL;DR**: Addresses communication-computation bottlenecks in hybrid-parallel training of large MoE models. Proposes DModel, a framework that schedules prefetched SM-free all-gather, pipelined expert parallelism, and asynchronous context parallelism over a unified memory pool. Achieves 94.2% compute-stream utilization with only 0.79% exposed communication on 256-1024 GPUs.
+* `training` `MoE` `multi-modal` [Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training](http://arxiv.org/abs/2612.15211v1)
+  > **TL;DR**: Proposes Dynamic-USP, a deterministic scheduler for variable-length multimodal DiT training that optimizes 2D unified sequence parallelism. It co-optimizes compute, memory, and communication to handle EP coupling and MoE barriers. Achieves up to 37% step time reduction and recovers 89.9% of memory violations.
+* `serving` `offloading` `sparse` [UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving](http://arxiv.org/abs/2612.15197v1)
+  > **TL;DR**: Addresses the KV cache memory bottleneck in disaggregated LLM serving for sparse-attention models. Proposes UnifiedKV, a system that pools KV caches across prefill and decode GPUs via NVLink to decouple storage from parallelism. Achieves up to 5.30x higher SLO-constrained goodput over host-offloading baselines.
+* `MoE` `offloading` `serving` [Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation](http://arxiv.org/abs/2612.15161v1)
+  > **TL;DR**: Addresses how to efficiently serve a large Mixture-of-Experts model that exceeds GPU memory. Proposes a tiered system with single-copy experts and SSD offloading, using predictive fetching and in-place computation. Achieves 30.0 tokens/s with drafts, a 2.6x speedup over the baseline.
+* `serving` `storage` `offloading` [Poppins: Why Move So Many Bytes? Accelerating Serverless LLM Cold Starts with Lossless Compressio](http://arxiv.org/abs/2612.15109v1)
+  > **TL;DR**: Addresses slow LLM cold starts in serverless serving from excessive weight loading. Proposes a system using lossless compression, a page-aligned checkpoint format, and a multi-tier loading pipeline to keep weights compressed across storage and memory. Accelerates cold starts by 1.59x on average over serverless baselines.
+* `training` `RL` [Multi-LoRA Training: Synchronization Is All Devices Don't Need](http://arxiv.org/abs/2612.15016v1)
+  > **TL;DR**: Presents MintZero, an asynchronous system for concurrent multi-LoRA fine-tuning that eliminates GPU synchronization. GPUs fetch base model shards independently and offload adapter gradients to the host, with idle GPUs stealing microbatches. It achieves up to 1.90x higher throughput than FSDP2 and up to 5.58x with fewer samples than GPUs.
+* `MoE` `storage` `networking` [SmartNIC-Accelerated Object Access for Distributed NVMe Storage](http://arxiv.org/abs/2612.14951v1)
+  > **TL;DR**: Addresses inefficient data access for distributed applications like MoE inference by offloading object management and NVMe operations to a SmartNIC. Proposes CONVA to enable direct, host-CPU-bypass access to SSDs. Achieves up to 26% reduction in MoE inference time.
+* `serving` `offloading` [Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving](http://arxiv.org/abs/2612.14893v1)
+  > **TL;DR**: Addresses routing challenges in disaggregated LLM serving with prefill and decode phases. Proposes Prism, a unified routing framework using a single prefill pass to extract semantic and length signals for cache-aware prefill and memory-aware decode scheduling. Reduces P99 latency by up to 95.7%.
+* `offloading` `serving` `MoE` [Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading](http://arxiv.org/abs/2612.14885v1)
+  > **TL;DR**: Addresses the challenge of efficiently serving batched Mixture-of-Experts (MoE) models via offloading. Proposes Ferry, a system that coordinates expert movement using predictive caching and window-aware prefetching to minimize transfer delays. Achieves 1.18-2.95x higher decode throughput compared to baselines.
+* `video` `multi-modal` `serving` [Pylon: Exploiting Video Codec Structure for Efficient Agentic Video Analytics](http://arxiv.org/abs/2612.14823v1)
+  > **TL;DR**: Addresses redundancy and high cost in agentic video analytics. Proposes Pylon, a system that exploits video codec structure (keyframes and deltas) to share visual computation and enable on-demand state recovery. Achieves 1.9x end-to-end query speedup and 29% higher goodput.
+* `RL` `offloading` `training` [Clasp: Communication-Layer Address-Stable Pooling for Colocated RL Post-Training](http://arxiv.org/abs/2612.14743v1)
+  > **TL;DR**: Investigates memory inefficiency from idle communication buffers during colocated RL post-training of LLMs. Proposes Clasp, a transparent framework for bulk offloading and restoring communication buffers while preserving addresses. Increases end-to-end RL throughput by up to 2.49x.
+* `kernel` `training` `serving` [WattDelta: Power-Aware Speedup Prediction for GPU Kernels and Schedules](http://arxiv.org/abs/2612.14635v1)
+  > **TL;DR**: Proposes WattDelta, a framework to model GPU kernel performance under shared power limits. Uses locked-clock runtime and power curves to predict interactions between kernels/schedules. Predicts 1,392 held-out schedules with 0.4% median error versus ignoring power coupling.
+* `training` `quantization` `hardware` [Armint: Efficient INT8 Transformer Training on LineShine's Many-Core Armv9 CPUs](http://arxiv.org/abs/2612.14517v1)
+  > **TL;DR**: Investigates how to efficiently train Transformers using INT8 quantization on Armv9 CPUs. Designs Armint, a system that fuses INT8 matrix ops with blockwise dequantization and optimizes tensor placement and distributed updates. Achieves 4.37-5.17x speedup over FP32 training while maintaining comparable model quality.
+* `serving` `scheduling` [ShadowSched: Optimizing LLM Scheduling Continually with In-Production Shadow Simulation](http://arxiv.org/abs/2612.14428v1)
+  > **TL;DR**: Presents ShadowSched, a system that continually autotunes LLM scheduling policies using full-scale, CPU-based shadow simulations validated against production traffic. Achieves 13% and 27% lower mean and P90 latency compared to human-tuned policies.
+* `serving` `offloading` `kernel` [Rhapsody: Efficient LLM Decoding at Scale via GPU-CSD Orchestration](http://arxiv.org/abs/2612.14422v1)
+  > **TL;DR**: Proposes Rhapsody, which addresses the KV cache capacity bottleneck for million-token LLM decoding by orchestrating sparse attention operators across GPUs and computational storage devices (CSDs). Achieves a 5.8x throughput improvement over a GPU-only baseline.
+* `serving` `kernel` `MoE` [TimelyRT: Compiling LLM Serving Engines with Explicit Time](http://arxiv.org/abs/2612.14413v1)
+  > **TL;DR**: Proposes TimelyRT, a compiler for LLM serving that replaces the scheduler-runner separation with a unified IR and explicit logical time. Co-generates a host runtime and kernels to optimize memory, batching, and scheduling. Achieves up to 1.85x higher throughput and 7.6x lower p95 latency vs. vLLM/SGLang.
+* `serving` `kernel` [StateCake: Compiling Versioned Recurrent State for Branched LLM Inference](http://arxiv.org/abs/2612.14411v1)
+  > **TL;DR**: Addresses the memory inefficiency of copying recurrent state for branched LLM inference like beam search. Presents StateCake, a compiler/runtime that versions state in a tree and generates specialized GPU kernels for sparse/dense updates. Reduces peak branch-state memory by up to 152x in beam search.
+* `serving` `agent` `offloading` [CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving](http://arxiv.org/abs/2612.14381v1)
+  > **TL;DR**: Addresses memory bloat from prefix caches in LLM agent serving by coordinating session admission and KV cache eviction with context compaction. CARTA proactively masks older tool results to save tokens. Improves mean request throughput by 14-32% over a baseline.
+* `serving` `agent` `offloading` [Tandem: Keeping Every Agent Program Fast with Program-Aware KV Reuse](http://arxiv.org/abs/2612.14344v1)
+  > **TL;DR**: Presents Tandem, a serving system for LLM-based agents that aims to reduce program completion time under differentiated service classes. It coordinates routing and scheduling using a weighted ordering rule and manages a shared CPU KV cache pool. Reduces maximum program completion time by up to 4.9x and increases program completions by up to 65%.
+* `edge` `serving` `thinking` [NETSTOP: Network-Aware Test-Time Scaling for LLM Reasoning at the Edge](http://arxiv.org/abs/2612.14117v1)
+  > **TL;DR**: Proposes NETSTOP, a network-aware optimal-stopping framework for LLM reasoning on edge devices. It uses information velocity to decide locally, answer, or escalate queries to a cloud model, achieving near-frontier accuracy while reducing SLA violations from 88% to 20%.
+* `serving` `agent` [Authorizing Agent Tool Calls on Clean Model State](http://arxiv.org/abs/2612.15274v1)
+  > **TL;DR**: Proposes Escrow, a serving-layer reference monitor for securing LLM agent tool calls against indirect prompt injection. It forks clean model state to authorize calls on pre-untrusted-input context, checking targets against user request. Reduces user prompts by 15-19% with ≤12% throughput drop versus baselines.
+* `agent` `offloading` `networking` [Life in the Fast Lane: Scaling Agent Sandboxes with Cross-Node Fan-Out](http://arxiv.org/abs/2612.14394v1)
+  > **TL;DR**: Addresses the overhead of scaling AI agent tree-search sandboxes across nodes. Proposes Yucca, a memory management system for microVM sandboxes that enables direct state fan-out over CXL fabrics. Achieves remote forks in 40-90 ms, a 12.1-243.9x speedup over DFS-based approaches.
+* `serving` `offloading` `agent` [CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving](http://arxiv.org/abs/2612.14381v1)
+  > **TL;DR**: Addresses throughput collapse in LLM agent serving from KV cache memory pressure. Proposes CARTA, which coordinates session admission, context compaction, and cache eviction based on anticipated token reductions. Achieves a 32% throughput improvement and a 36% reduction in context tokens with minimal impact on task accuracy.
+* `agent` `serving` `offloading` [Tandem: Keeping Every Agent Program Fast with Program-Aware KV Reuse](http://arxiv.org/abs/2612.14344v1)
+  > **TL;DR**: Addresses high program completion times for LLM-based agents under load. Proposes Tandem, a coordinated serving system with a shared KV pool and program-state-aware scheduling. Reduces maximum program completion time by 1.8-4.9x and increases program throughput by 3-65%.
+* `agentic` `offline` [TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed](http://arxiv.org/abs/2612.14219v1)
+  > **TL;DR**: Investigates how to correctly and efficiently merge work from concurrently executing AI agents. Proposes TMerge, a system that uses validated replay to reuse expensive model calls and re-execute only cheap tool calls on the latest workspace. Achieves a 32% speedup over serial execution while maintaining correctness.
+* `serving` `quantization` `offloading` [Unifying Mixed-Precision KV Cache Policies for LLM Serving with Allotrope](http://arxiv.org/abs/2612.14202v1)
+  > **TL;DR**: Presents Allotrope, a unified layer for mixed-precision KV cache policies in LLM serving. A format abstraction decouples policies from a shared backend using unified slab storage and a composable attention kernel. Achieves up to 3.81x higher throughput and 53.2x lower P90 TTFT versus FP8 baseline while preserving accuracy.
+* `agent` `hardware` [The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS)](http://arxiv.org/abs/2612.14107v1)
+  > **TL;DR**: Presents AaOS, an OS kernel treating LLM agents as untrusted programs. It introduces a root daemon with process mediation, transaction-based effect classification, and capabilities to sandbox agent actions. Evaluations show it prevents all tested attacks (0/50 successful) while a baseline agent executed 25/50.
+
 ### 2026-12-08
 * `serving` `storage` `networking` [Streaming Speech Generation over CXL Shared Memory](http://arxiv.org/abs/2612.13683v1)
   > **TL;DR**: Addresses the high latency of streaming speech generation across hosts. Proposes OmniCXL, a shared-memory transport using a CXL memory pool with size-optimized buffers to replace RDMA. Reduces end-to-end latency by 42.8% and increases throughput by 98.8%.
