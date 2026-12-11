@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-1997-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.09-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2019-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.10-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,52 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-10
+* `training` [PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training](http://arxiv.org/abs/2612.17260v1)
+  > **TL;DR**: Proposes PipeTempo, an asynchronous pipeline-parallel training method using stagewise gradient accumulation to enable more frequent optimizer updates. It sets accumulation intervals per stage based on local delay, retaining only two weight versions. Achieves lower validation loss than synchronous training and PipeDream-2BW at matched token budgets.
+* `serving` `MoE` `kernel` [Dual-Column Tensor Parallelism for MoE Inference](http://arxiv.org/abs/2612.16928v1)
+  > **TL;DR**: Proposes DualCol TP, a tensor-parallel layout for MoE layers that partitions up- and down-projections along column dimensions to improve GEMM efficiency and communication overlap. Under FP4, it achieves up to 1.4x faster MoE layer speed and 1.11x higher end-to-end decode throughput than expert parallelism.
+* `training` `sparse` [Accessible History, Execution Strategy, and Training Energy of Recurrent Attention](http://arxiv.org/abs/2612.16925v1)
+  > **TL;DR**: Investigates the training energy impact of using a 64-state attention window versus full history. Compares execution strategies (eager vs. buffered-saved) on V100/A100 nodes with physical power measurements. A 64-length window reduces eager execution energy by up to 60.8% but savings are much smaller (~3%) in buffered mode.
+* `diffusion` `serving` `offloading` [VIGIL: Variance-Informed Latent Guidance for Private Time Series Generation](http://arxiv.org/abs/2612.16803v1)
+  > **TL;DR**: Proposes VIGIL, a framework for privacy-preserving conditional time series generation on third-party servers by performing all conditioning in the latent space. Uses latent anchor optimisation and guided sampling to match data-space performance. Achieves 1.3% higher similarity scores than data-space counterparts.
+* `agent` [PicoVMs: Agent Environments as Deterministic State Machines](http://arxiv.org/abs/2612.16603v1)
+  > **TL;DR**: Presents PicoVMs, a system to provide lightweight, branchable, and reproducible environments for AI agents. The design co-designs a guest kernel and VMM to create deterministic state machines with fast forking. Achieves 1.58 ms cold-start times and up to 314x faster environment branching compared to baseline.
+* `serving` `MoE` `kernel` [GC-ECO: Breaking the Latency Wall in Large-Scale MoE Decoding](http://arxiv.org/abs/2612.16465v1)
+  > **TL;DR**: Proposes GC-ECO, an execution scheme for MoE model inference that uses spatial SM partitioning to eliminate pipeline stalls and optimize token dispatch. Reduces MoE layer latency by up to 29.1% and end-to-end time per output token by up to 11.7% in serving.
+* `serving` `networking` [Unison: SLO-Driven Bandwidth Scheduling for Elastic LLM Serving](http://arxiv.org/abs/2612.16457v1)
+  > **TL;DR**: Presents Unison, an SLO-aware network scheduler for elastic LLM serving clusters with shared compute/storage networks. It dynamically allocates bandwidth between inference traffic and model weight transfers to maximize SLO attainment. Achieves up to 1.58x higher joint SLO attainment than strict priority scheduling.
+* `agent` `hardware` `kernel` [Beyond the Headers: Execution-Tested Hardware Documentation for Coding Agents](http://arxiv.org/abs/2612.16421v1)
+  > **TL;DR**: Proposes a system to supply coding agents with missing hardware knowledge for kernel synthesis on novel accelerators. Introduces the Hardware Awareness Benchmark (HAB) and Alloy, a catalog of execution-tested primitives. On a RISC-V accelerator, Alloy increased the share of correct, performant GEMM kernels from 5% to 55%.
+* `serving` `kernel` `MoE` [FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping](http://arxiv.org/abs/2612.16414v1)
+  > **TL;DR**: Proposes FuseFlow, a mega kernel for LLM inference to reduce Tensor Parallelism communication overhead. It jointly fuses GEMM, communication, and normalization via a producer-consumer pipeline with chunk-level communication and performance-aware scheduling. Achieves up to 1.84x speedup through improved overlapping.
+* `training` `RL` `kernel` [CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training](http://arxiv.org/abs/2612.16393v1)
+  > **TL;DR**: Presents CoRoll, a system for efficient asynchronous RL post-training that avoids interrupting trajectories for new policy versions. It uses sparse weight updates and fused kernels to mix versions, achieving up to 2.90x higher throughput and reducing training time by 24%.
+* `training` `networking` [RFold: Flexible ML Job placement by Co-adapting Job Shape and Cluster Topology](http://arxiv.org/abs/2612.16382v1)
+  > **TL;DR**: Addresses resource allocation for distributed ML jobs in multi-tenant clusters with conflicting network and utilization goals. Proposes RFold, which co-adapts job shapes and cluster topology via job folding and optical switch reconfiguration. Achieves a 2.2-3.3x higher sustained offered load than FIFO baselines on a simulated 4096-XPU cluster.
+* `serving` `offloading` `kernel` [KVCC: Compiling KV Cache Optimizations into Production Inference Engines](http://arxiv.org/abs/2612.16243v1)
+  > **TL;DR**: Investigates the integration gap between KV cache research prototypes and production inference engines. Builds KVCC, a compiler system that translates PyTorch-like optimization code into engine plugins. Achieves equivalent throughput with 22–631x less code and enables new optimizations to yield up to 3.3x higher throughput.
+* `serving` `agent` [FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation](http://arxiv.org/abs/2612.16214v1)
+  > **TL;DR**: Proposes FleetRSI, a system for scaling LLM serving optimization via Recursive Self-Improvement. It disassociates agent exploration from GPU execution using speculative validation and stateful GPU groups to enable concurrent agent tuning. Achieves 55x higher evaluation throughput and reaches target serving performance 1.58x faster than baselines.
+* `serving` `offloading` `agent` [Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving](http://arxiv.org/abs/2612.16206v1)
+  > **TL;DR**: Addresses poor KV cache utilization in multi-instance agentic LLM serving. Proposes CoRE for globally shared logical cache objects across instances, and APP for context-aware eviction policies. Reduces mean TTFT by up to 52% by improving prefix reuse and eliminating duplicate cache copies.
+* `serving` `agent` `offloading` [BraidKV: Bandwidth-Demand-Aware KV Cache Placement for Agentic LLM Serving](http://arxiv.org/abs/2612.16196v1)
+  > **TL;DR**: Addresses GPU stalls in agentic LLM serving by introducing a bandwidth-demand-aware KV cache placement strategy. BraidKV splits KV blocks across storage tiers based on loading-time budgets to overlap loading with prefill computation. Reduces GPU stall time by up to 90.7% and improves TTFT by 1.1-5.9x.
+* `serving` `offloading` [Edro: Microsecond-Scale Memory Bandwidth Control on Shared GPUs](http://arxiv.org/abs/2612.16178v1)
+  > **TL;DR**: Presents Edro, a system for GPU memory bandwidth control in co-located LLM serving. It uses a microsecond-scale feedback loop with on-GPU contention probes and kernel gates to throttle background workloads. Achieves 4.3x higher background throughput while meeting SLOs for latency-critical workloads.
+* `serving` `MoE` `offloading` [Alcor: CPU-Assisted Hot-Expert Load Balancing for Distributed MoE Inference](http://arxiv.org/abs/2612.16088v1)
+  > **TL;DR**: Addresses load imbalance from skewed token routing in Mixture-of-Experts inference. Proposes Alcor, a system that offloads computation for hot experts to idle CPUs to reduce GPU stragglers. Achieves 4.2-13.7% higher throughput and reduces the busiest GPU's load by 12.4-20.3%.
+* `multi-modal` `networking` `serving` [FedVLA: Resource-Aware Sparse Attention for VLA Inference over Distributed Networks](http://arxiv.org/abs/2612.16070v1)
+  > **TL;DR**: Addresses inefficiency of full key-value representation exchange in distributed vision-language-action (VLA) inference. Proposes FedVLA, a method for sparse, resource-aware KV selection using error-guided approximation and heterogeneity-aware projection. Reduces latency while maintaining task success rates on the LIBERO benchmark.
+* `RL` `sparse` `MoE` [CanonSparse: Replaying Sparse Computation Patterns for Efficient Long-Context Reinforcement Learning](http://arxiv.org/abs/2612.16055v1)
+  > **TL;DR**: Investigates how to accelerate long-context RL training by exploiting sparsity. Introduces CanonSparse, a system that replays sparse computation patterns (attention selections, MoE routing) across rollout and training stages to eliminate redundant computation. Achieves a 2.64x end-to-end speedup over existing systems.
+* `serving` `kernel` [SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse](http://arxiv.org/abs/2612.16000v1)
+  > **TL;DR**: Addresses the bottleneck of frequent LLM serving engine restarts caused by recursive self-improvement workflows. Proposes SwiftReboot, which virtualizes resource interfaces for fine-grained reuse and uses a pre-initialized standby process. Achieves a 7.1-8.3x restart speedup and 6.8-8.3x sooner first token response.
+* `serving` `networking` `hardware` [Refit: Model- and Workload-Driven Reconfiguration of Cross-Vendor Clusters for Cost-Efficient LLM Serving](http://arxiv.org/abs/2612.15982v1)
+  > **TL;DR**: Addresses how to reconfigure cross-vendor GPU clusters for cost-efficient LLM serving. Proposes Refit, a framework that jointly optimizes accelerator count and interconnect links using cost modeling and simulation. Improves cost-efficiency by 45% on average over baseline deployments.
+* `MoE` `serving` `kernel` [GC-ECO: Breaking the Latency Wall in Large-Scale MoE Decoding](http://arxiv.org/abs/2612.16465v1)
+  > **TL;DR**: Addresses pipeline stalls and HBM bandwidth limitations in large-scale MoE model decoding. Proposes GC-ECO, a spatial SM partitioning scheme with a two-step push-pull protocol to eliminate dispatch stalls. Reduces MoE layer latency by up to 29.1% and improves TPOT by 10.8-11.7% in live serving.
+
 ### 2026-12-09
 * `serving` `training` `kernel` [MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](http://arxiv.org/abs/2612.15467v1)
   > **TL;DR**: Presents MixLoop, a system for serving looped language models with heterogeneous compute budgets. Combines depth-specific low-rank adapters with a loop-level scheduler and depth-aware memory manager. Achieves up to 2.36x higher throughput than prior serving systems.
