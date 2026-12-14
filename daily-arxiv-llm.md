@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2019-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.12-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2031-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.13-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,32 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-11
+* `agentic` `edge` [Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges](http://arxiv.org/abs/2612.18928v1)
+  > **TL;DR**: Examines how to systematically operationalize and orchestrate agentic intelligence systems under edge computing constraints. Proposes a lifecycle-driven taxonomy structuring agent operation across seven phases, from instantiation to retirement. Analysis highlights the impact of edge-specific constraints like latency and energy on decision cycles.
+* `kernel` `agentic` [KCert: A Verified Optimizing Compiler for GPU Kernels](http://arxiv.org/abs/2612.18795v1)
+  > **TL;DR**: Presents KCert, a verified MLIR-to-MLIR compiler for GPU kernels used in ML. It allows AI agents to search for fast kernels by composing verified passes, ensuring correctness. Verified kernels achieve up to 2.10x speedup over PyTorch Eager and reduce LLM API costs by 30-41%.
+* `kernel` `hardware` `training` [OpenAssembler: Customized Machine Learning Compilation and Whole-Model Execution](http://arxiv.org/abs/2612.18701v1)
+  > **TL;DR**: Introduces OpenAssembler, an open-source compiler and runtime that replaces closed-source GPU assemblers for ML workloads. It custom-generates and schedules SM80 SASS instructions, achieving over 20% speed-up compared to Triton and TorchInductor on ML kernels through optimized register allocation and a tensor-core pipeline.
+* `kernel` `serving` `quantization` [Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs](http://arxiv.org/abs/2612.18616v1)
+  > **TL;DR**: Addresses memory bandwidth bottleneck in long-context LLM decoding. Proposes BIRCH-TC, a treecode-based KV attention method using query-adaptive far-field approximations to compress the KV cache. Achieves 7.37x speedup over cuDNN SDPA at 256k context with 11.6x-11.9x KV cache compression.
+* `kernel` `training` [QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation](http://arxiv.org/abs/2612.18369v1)
+  > **TL;DR**: Improves automated GPU kernel generation for AI systems by closing the feedback-action loop. Proposes QiMeng-KernelAgent, a dual-layer framework with a PlanDSL for structural representation and a Formal Performance Analyzer for bottleneck diagnosis. Achieves geometric-mean speedups of 5.24x over expert libraries on A800/H100 GPUs.
+* `serving` `offline` [Auditing Acceptance-Curve Transfer for MTP Serving Under a Joint Latency Objective](http://arxiv.org/abs/2612.18125v1)
+  > **TL;DR**: Audits acceptance-curve transfer for multi-token prediction serving to optimize request scheduling under a joint latency objective. Uses historical trace replay to compare scheduling rules, evaluating goodput as requests meeting latency limits per second. Finds zero strict disagreements in a full simulated grid, validating the transfer methodology.
+* `RL` `offloading` `training` [Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool](http://arxiv.org/abs/2612.18092v1)
+  > **TL;DR**: Addresses inefficient weight synchronization in RL post-training systems. Proposes Unison, a unified weight pool using CXL memory to eliminate redundant data transfer between trainer and rollout workers. Achieves up to 109x faster sparse weight synchronization over RDMA.
+* `serving` `quantization` `offloading` [Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision](http://arxiv.org/abs/2612.18060v1)
+  > **TL;DR**: Addresses how to handle memory pressure from bursty LLM inference workloads. Proposes Downshift, a system that dynamically adapts KV cache precision per-request using a nested INT8 format and a mixed-precision attention kernel. Reduces SLO miss rate by 54-89% compared to static precision caches.
+* `serving` `kernel` [No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference](http://arxiv.org/abs/2612.18018v1)
+  > **TL;DR**: Presents InferGen, a compiler that automatically transforms PyTorch training code into an efficient inference implementation for diverse LLMs. It analyzes operator semantics to enable incremental execution and state management. For unsupported models, it achieves up to 789.1x throughput improvement over baseline.
+* `training` `edge` `offloading` [Breaking the Wall: Unifying Heterogeneous Edge Accelerators into Pipeline Parallelism for Collaborative LLMs Fine-tuning](http://arxiv.org/abs/2612.17900v1)
+  > **TL;DR**: Proposes HybridOP, a pipeline parallelism method for fine-tuning LLMs across heterogeneous edge accelerators. It replaces backward passes on weak e-NPUs with zeroth-order optimization and uses a cost model for layer partitioning. Achieves up to 1.8x higher throughput versus baseline Asteroid.
+* `serving` `MoE` `kernel` [Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model](http://arxiv.org/abs/2612.17856v1)
+  > **TL;DR**: Analyzes the deployment performance of the complex Qwen4-35B-A3B MoE model on a single H100 GPU. Compares inference engines (vLLM, SGLang, etc.), MTP, and configurations like KV-cache precision. Achieves up to 4,050 tokens/s at 64 concurrent requests with vLLM.
+* `agent` `storage` `serving` [Promptly Crashed: Systematic Crash Consistency Testing for LLM Agents](http://arxiv.org/abs/2612.18011v1)
+  > **TL;DR**: Investigates crash consistency vulnerabilities in LLM agents that perform file system operations. Proposes PromptCrash, a framework that traces agent tools to prioritize and prune crash states for systematic testing. Identifies 185 crash bugs across agent benchmarks, showing stronger LLMs trigger more bugs.
+
 ### 2026-12-10
 * `training` [PipeTempo: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training](http://arxiv.org/abs/2612.17260v1)
   > **TL;DR**: Proposes PipeTempo, an asynchronous pipeline-parallel training method using stagewise gradient accumulation to enable more frequent optimizer updates. It sets accumulation intervals per stage based on local delay, retaining only two weight versions. Achieves lower validation loss than synchronous training and PipeDream-2BW at matched token budgets.
