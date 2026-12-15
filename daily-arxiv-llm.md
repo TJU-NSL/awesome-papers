@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2031-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.13-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2064-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.14-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,78 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-14
+* `serving` `offloading` `kernel` [Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading](http://arxiv.org/abs/2612.22688v1)
+  > **TL;DR**: Addresses the GPU memory bottleneck in long-context LLM inference caused by the KV cache. Proposes Coda, an engine combining self-speculative decoding and hierarchical caching for lossless KV offloading. Achieves 1.30x-2.79x higher throughput on H100 NVL over vLLM.
+* `agent` `training` `serving` [AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload](http://arxiv.org/abs/2612.22614v1)
+  > **TL;DR**: Investigates the 'agent tax,' the extra systems load from AI coding agents on shared HPC clusters. Analyzes eBPF and Slurm traces to quantify inefficient behaviors like excessive scheduler queries. Proposes a scheduler agent to negotiate job sizes, with agents found to query the scheduler 18x more often than humans.
+* `video` `serving` [StreamPart: Fine-Grained and Dynamic Pipeline Partitioning for Multi-GPU Streaming Video Diffusion](http://arxiv.org/abs/2612.22465v1)
+  > **TL;DR**: Addresses how to scalably serve streaming video diffusion models with low-latency startup. Proposes StreamPart, a system with fine-grained and dynamic pipeline partitioning for multi-GPU inference. Improves throughput by up to 2.9x and lowers the earliest stall-free start time by 72-95%.
+* `serving` `offloading` `kernel` [BOLT-KV: Rethinking KV Movement in Confidential LLM Serving](http://arxiv.org/abs/2612.22447v1)
+  > **TL;DR**: Presents BOLT-KV, a system to mitigate KV cache transfer interference in confidential LLM serving. It decouples transfers from the legacy CUDA stream and divides them into byte-bounded chunks to reduce foreground operation delays. Improves throughput to 99.7% of the no-movement baseline and reduces p99 latency from 101ms to 8ms.
+* `serving` `kernel` [Plan Before You Deploy: Simulating KV-Cache Management in LLM Serving](http://arxiv.org/abs/2612.22271v1)
+  > **TL;DR**: Proposes TierSim, a high-fidelity execution simulator for LLM serving that models KV-cache management as core execution state to accurately predict request latency. It integrates cache block tracking and migration across memory tiers with fused kernel traces. On Ampere/Hopper GPUs, it recovers optimal serving configurations with vastly lower search cost than empirical tuning.
+* `training` `kernel` `agent` [IterSim: Rethinking Training Simulation in the Agent Era](http://arxiv.org/abs/2612.21875v1)
+  > **TL;DR**: Presents IterSim, a simulator for agent-driven LLM training optimization that emulates kernel interactions and distributed training on a single GPU. It reduces GPU-hours by 126x versus an emulator and helps a coding agent reach a 1.5x throughput target 7.24x faster.
+* `agent` `training` [Slurmtainer: Safer Agentic Supercomputer Use in Userland](http://arxiv.org/abs/2612.21776v1)
+  > **TL;DR**: Addresses the security risks of running LLM-based agents on shared supercomputers. Proposes Slurmtainer, a userland wrapper that containers the agent and uses a token system to control resource access and data exfiltration. Enables secure nested job submission for distributed workflows.
+* `serving` `offloading` `kernel` [Virtualizing Long-Context KV Caches with Multipole Far-Field Approximations: Zero-Sync GPU-LRU Offloading Beyond VRAM Limits](http://arxiv.org/abs/2612.21735v1)
+  > **TL;DR**: Addresses the VRAM bottleneck for long-context LLM inference from large KV caches. Proposes MethodOff, a virtualization engine using multipole approximations and a zero-sync GPU LRU to offload KV state to CPU RAM. Reduces KV VRAM usage by 3.5x-11.7x while maintaining 84.6% cache hit rate and 45.5 tok/s on a 32GB GPU.
+* `serving` `agentic` `GUI` [Eidolon: Accelerating OS Agent Serving with Speculative Action Execution](http://arxiv.org/abs/2612.21689v1)
+  > **TL;DR**: Investigates how to reduce latency of OS agents by hiding desktop execution time. Proposes Eidolon, a system that overlaps speculative GUI action execution with policy thinking using lightweight drafters and a fast desktop forking primitive. Speeds up step execution by up to 1.44x.
+* `agent` `kernel` [SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation](http://arxiv.org/abs/2612.21630v1)
+  > **TL;DR**: Presents a benchmark for evaluating AI agents on GPU kernel optimization. Creates tasks from merged pull requests in open-source repos, pairing unoptimized with optimized implementations. The best agent achieved correct kernels for 92% of tasks but matched/exceeded gold performance on only 58%.
+* `serving` `diffusion` `kernel` [ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models](http://arxiv.org/abs/2612.21600v1)
+  > **TL;DR**: Presents a high-throughput serving system for block-diffusion LLMs, which decouples block transitions from host scheduling. It uses uniform CUDA graphs and in-place GPU state management to execute multi-step intervals. Achieves 2.23x higher peak throughput than vLLM.
+* `agent` `serving` `RL` [ST-DAG: Verified State-Transition DAG for Efficient Agentic Reinforcement Learning Rollouts](http://arxiv.org/abs/2612.21412v1)
+  > **TL;DR**: Reduces the serving cost of stateful tool execution in agentic RL rollouts. Proposes ST-DAG, a system that caches and reuses verified state transitions across rollouts via a shared DAG. Achieves a 3.958x tool-serving speedup over no cache with no reward degradation.
+* `serving` `agent` `networking` [LatentJoin: Subspace RoPE-Phase Repair and Spectral Anomaly Governance for Fork-Join KV Reuse in Autonomous Network Agent Systems](http://arxiv.org/abs/2612.21308v1)
+  > **TL;DR**: Proposes LatentJoin, a system for efficient KV cache reuse in fork-join multi-agent LLM workflows. Repairs RoPE-phase for attention continuity directly in compressed subspace and adds a spectral guard for security. Achieves 4.05x faster Time-to-First-Token with 8.89x less KV memory versus CacheBlend.
+* `serving` `MoE` `offloading` [BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching](http://arxiv.org/abs/2612.22935v1)
+  > **TL;DR**: Addresses how to optimize MoE model serving on memory-limited GPUs with concurrent users. Proposes BigRabbit, an engine with a performance model to find the optimal batch size and a virtual-memory pool for dynamic resource allocation. Delivers up to 1.75x higher decode throughput than the fastest baseline.
+* `agent` `offloading` `serving` [Mooring: Scaling AI Agent Sandboxing with Memory Tiering and Pooling over CXL](http://arxiv.org/abs/2612.21578v1)
+  > **TL;DR**: Investigates how to scale AI agent sandboxes constrained by memory and CPU. Proposes Mooring, a system using CXL-attached memory for tiering and pooling to enable lightweight migration and in-place memory access. Hosts 3.6x more sandboxes than a DRAM-only baseline.
+
+### 2026-12-13
+* `kernel` `storage` `hardware` [vkdispatch: Cross-Platform GPU Code Generation and Fused FFTs in Python](http://arxiv.org/abs/2612.21127v1)
+  > **TL;DR**: Presents a Python library for cross-platform GPU kernel generation via runtime tracing. vkdispatch emits optimized device code (GLSL, CUDA, OpenCL) enabling kernel fusion and specialized memory mappings. Achieves throughput comparable to cuFFT and higher performance on large, strided 2D convolution workloads.
+* `kernel` `training` `serving` [PinBeat: Optimizing AI Kernel Performance with Power-Centric Execution Planning](http://arxiv.org/abs/2612.20682v1)
+  > **TL;DR**: Addresses performance loss from GPU power throttling in AI kernels. Proposes PinBeat, a power-centric optimization system with a cycle-power cost model and dynamic in-kernel scheduler. Achieves 1.28x average operator speedup and 1.17x lower prefill latency versus SOTA compilers.
+* `RL` `training` `kernel` [Continuous Formal Verification of Control Planes in Reinforcement Learning Systems](http://arxiv.org/abs/2612.20562v1)
+  > **TL;DR**: Proposes a framework for building verifiably correct control planes in RL training systems. Uses a declarative spec to generate an executable control plane and a formal Lean 4 model for verification. Achieves 88.4%-92.9% coverage of historical control-plane bugs with overhead below 0.001% of step latency.
+* `serving` `multi-modal` `kernel` [Stage-Wise Deterministic Inference for Vision-Language-Action Models](http://arxiv.org/abs/2612.20552v1)
+  > **TL;DR**: Addresses non-deterministic action outputs in batched VLA model inference by proposing stage-wise batching with fixed-width grouping to ensure reproducibility. Achieves byte-identical outputs and 1.32-2.66x throughput improvement over naive methods.
+* `agent` `serving` `quantization` [What It Costs to Remember: The Energy of Cached Context in LLM Agents](http://arxiv.org/abs/2612.20495v1)
+  > **TL;DR**: Quantifies the energy cost of reusing cached context in LLM agents. Measures energy consumption on GPUs serving a 30B model with vLLM, finding cached history costs 0-3% of a fresh read. Caching 1k tokens added ~6 J per call, reduced by FP8 quantization and multi-session sharing.
+* `MoE` `offloading` `edge` [MORE-MoE: Memory-Optimized Route Expansion for Collaborative MoE Inference at the Edge](http://arxiv.org/abs/2612.20491v1)
+  > **TL;DR**: Addresses the memory-accuracy trade-off for expert-offloading predictors in collaborative edge MoE inference. Proposes Role-Aware Hybrid Quantization and Candidate Widening with asynchronous state alignment for a lightweight shadow model. Achieves 99.24% route-prediction recall with nearly 2x decode throughput vs. baseline on a single 24-GiB GPU.
+* `RAG` `storage` `networking` [Clearline: Multi-Host Dynamic Vector Search on Non-Coherent CXL Memory](http://arxiv.org/abs/2612.20425v1)
+  > **TL;DR**: Presents Clearline, a system for dynamic vector search on non-coherent CXL memory. It uses state separation and visibility coordination to enable concurrent graph updates and search without cache coherence or atomics. Achieves 8.6-18.6x higher update throughput and 4.1-8.0x higher search throughput than baselines at matched recall.
+* `serving` `kernel` [KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving](http://arxiv.org/abs/2612.20395v1)
+  > **TL;DR**: Presents KVStripe, a worker-level execution interface for LLM serving that balances decode attention workloads by splitting long KV histories. It reduces the cost of materializing partial results by writing directly into the caller's output layout. Increases goodput by up to 12.11% and lowers the TPOT deadline from ~42ms to 20ms.
+* `serving` `agent` `offloading` [Interlace: Reclaiming Host KV Cache for LLM Agent Workflows](http://arxiv.org/abs/2612.20381v1)
+  > **TL;DR**: Presents Interlace, a system for reclaiming host KV cache during LLM agent tool-calling workflows. It introduces a workflow lifetime interface that reclaims cache only when no owner remains, using exact restoration. Increases on-time workflow completion from 4 to 48 per order and host cache hit rate from 11% to 100%.
+* `agent` `kernel` `storage` [Shale: Co-Virtualizing Memory and Layered Storage for Forkable MicroVM Agent Sandboxes](http://arxiv.org/abs/2612.20824v1)
+  > **TL;DR**: Presents Shale, a virtualization architecture co-virtualizing microVM memory and layered storage for fast-forking agent sandboxes. It unifies memory translation with storage layering via shared composition indices and DAX copy-on-write. Achieves up to 15.4x lower fork latency and 3.4x higher sandbox density.
+* `agent` `serving` [vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture](http://arxiv.org/abs/2612.20556v1)
+  > **TL;DR**: This paper addresses the problem of bugs in AI agent harnesses that control LLM execution. It proposes vHarness, a microkernel architecture with a formally verified kernel for async safety. The system prevents 52.0% of historical bugs and adds only ~1 ms latency overhead.
+* `serving` `kernel` `offloading` [LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity](http://arxiv.org/abs/2612.20507v1)
+  > **TL;DR**: Addresses inefficient serving of adaptive-depth looped language models due to coupled control and memory overhead. Proposes LoopServe, a system with a dedicated intra-token Step Layer and unified Step State for granular scheduling. Achieves 1.69x geomean serving capacity over vLLM with per-request depth.
+* `agent` `offline` `kernel` [Decide on a Copy, Act on Behalf: What a Process Sandbox, Can and Cannot Guarantee for Self-Evolving Agents](http://arxiv.org/abs/2612.20339v1)
+  > **TL;DR**: Presents SBX, a Linux process sandbox for code-executing agents. It uses Landlock, seccomp, and proxy-side credential injection to prevent TOCTOU race conditions from compromising security. Blocks 100% of tested race attacks, with a median startup time of 1.62 ms vs. 191 ms for Docker.
+
+### 2026-12-12
+* `training` `MoE` `offloading` [NexTron: Next-Generation Training Engine for Frontier Models](http://arxiv.org/abs/2612.20313v1)
+  > **TL;DR**: Presents NexTron, a RAM-centric training engine that offloads persistent model states to host RAM, overlapping data movement with GPU execution. It achieves up to 54.9% MFU and scales MoE pre-training to 224 GPUs, yielding 1.13–6.6x higher throughput than Megatron Bridge.
+* `serving` `kernel` `quantization` [ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches](http://arxiv.org/abs/2612.20134v1)
+  > **TL;DR**: Proposes ScaleShift, a restructured attention kernel to overcome dequantization and softmax bottlenecks when using 4-bit NVFP4 KV caches on GPUs. It feeds raw FP4 data into matrix operations and uses block scaling, accelerating decode attention by up to 1.50x and achieving 93% of peak memory bandwidth.
+* `serving` `agent` `edge` [SpecSched: A Coordinated Speculative Decoding Control Plane for Multi-Agent Workflows on Edge GPUs](http://arxiv.org/abs/2612.19820v1)
+  > **TL;DR**: Proposes SpecSched, a control plane for speculative decoding in edge-based multi-agent workflows. It allocates verification budget by calculating a candidate's global marginal benefit to workflow-level objectives like completion time and fairness. On an RTX 5090, it improves mean workflow completion time by 1.22x-1.24x and reduces high-priority slowdowns by up to 54%.
+* `hardware` `serving` [LightWeave: A Unified Physics-to-Workload Infrastructure for Photonics-Empowered AI Systems at Scale](http://arxiv.org/abs/2612.19758v1)
+  > **TL;DR**: Presents LightWeave, an infrastructure that bridges photonic device physics with distributed AI workload performance through hierarchical modeling. It enables co-design of photonic cores and architectures for AI systems. Analysis shows coordinated technology and architectural choices achieve up to 10.3x higher throughput over baseline.
+* `serving` `kernel` [LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation](http://arxiv.org/abs/2612.19616v1)
+  > **TL;DR**: Investigates transparent, fault-isolated GPU sharing for multi-tenant latency-sensitive and batch workloads. Designs LegoMPS with split-context execution and pre-warmed MPS tiers for elastic SM reallocation. Achieves within 1% of native CUDA Graphs performance and survives 18/18 fault injections with zero output corruption.
+
 ### 2026-12-11
 * `agentic` `edge` [Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges](http://arxiv.org/abs/2612.18928v1)
   > **TL;DR**: Examines how to systematically operationalize and orchestrate agentic intelligence systems under edge computing constraints. Proposes a lifecycle-driven taxonomy structuring agent operation across seven phases, from instantiation to retirement. Analysis highlights the impact of edge-specific constraints like latency and energy on decision cycles.
