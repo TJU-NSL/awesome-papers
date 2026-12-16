@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2064-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.14-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2065-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.15-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,10 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-15
+* `offloading` `hardware` `serving` [PACE: PCIe Arbitration for Co-located GPU Execution](http://arxiv.org/abs/2612.23957v1)
+  > **TL;DR**: Addresses PCIe contention during co-located GPU execution. Proposes PACE, a credit-based arbiter using monitor threads for GPU-initiated accesses and a server process for CPU-initiated transfers. Co-locating DLRM inference with GNN training improves p99 latency by 3.8x and LLM inference throughput by 73%.
+
 ### 2026-12-14
 * `serving` `offloading` `kernel` [Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading](http://arxiv.org/abs/2612.22688v1)
   > **TL;DR**: Addresses the GPU memory bottleneck in long-context LLM inference caused by the KV cache. Proposes Coda, an engine combining self-speculative decoding and hierarchical caching for lossless KV offloading. Achieves 1.30x-2.79x higher throughput on H100 NVL over vLLM.
