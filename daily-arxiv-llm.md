@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2065-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.15-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2073-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.16-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,24 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-16
+* `serving` `offloading` `MoE` [CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism for Long-Context LLM Serving](http://arxiv.org/abs/2612.26616v1)
+  > **TL;DR**: Addresses the KV cache capacity bottleneck in context-parallel (CP) LLM serving for long contexts. Proposes CP-KV Sharding, a page-orthogonal design with block striping and layer-ahead prefetching. Increases HBM capacity by 6.68x and cuts Time-To-First-Token (TTFT) by up to 2.43x.
+* `serving` `MoE` `offloading` [PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving](http://arxiv.org/abs/2612.26609v1)
+  > **TL;DR**: Addresses memory contention between static MoE weights and KV caches during long-context agentic serving. Proposes PD Next, a system with a global unified KV pool and protocol-level preemptive expert sharing. Achieves up to 5.77x higher throughput over baselines without accuracy loss.
+* `serving` `MoE` `networking` [A Roofline Analysis of Communication in Distributed LLM Inference](http://arxiv.org/abs/2612.26201v1)
+  > **TL;DR**: Proposes a roofline model for distributed LLM inference that incorporates network communication to identify bottlenecks. Extends analysis to account for tensor partitioning and collective operations. For Llama-8B, the model reveals communication tightens performance ceilings by 5.1-10.4x, raising the measured ceiling fraction from ~11% to 74%.
+* `serving` `offloading` `agent` [Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading](http://arxiv.org/abs/2612.26123v1)
+  > **TL;DR**: Addresses the hybrid LLM inference problem of cost-effectively satisfying latency SLOs by offloading requests from local GPUs to remote providers. Proposes Nimbus, an SLO-aware router with a calibrated timing model for dynamic offloading decisions. Reduces SLO violations from 50.3% to 0.23% compared to local-only serving and cuts remote cost by 87.3% versus always offloading.
+* `serving` `networking` [EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving](http://arxiv.org/abs/2612.26085v1)
+  > **TL;DR**: Addresses unbalanced KV cache load and prefix affinity in disaggregated LLM serving. Proposes EvoDP, a decode rank scheduler with capacity-gated admission and locality-aware load balancing. Reduces logical KV traffic by 45.6% and improves 4s TTFT goodput by 3.9% over baselines.
+* `serving` `kernel` `offloading` [RetroInferV2: A Faster and More Accurate Sparse Attention Engine via Second-Order Estimation and GPU-Centric Fused Execution](http://arxiv.org/abs/2612.25912v1)
+  > **TL;DR**: Improves long-context LLM inference by enhancing a sparse attention engine. Proposes second-order attention estimation for accuracy and GPU-centric fused kernels (CLOCK, sparse attention) for efficiency. Achieves up to 81.7% reduction in attention latency and 67% higher throughput.
+* `serving` [Which vLLM? Baseline Identity and Version Sensitivity in Multi-LoRA Serving Evaluations](http://arxiv.org/abs/2612.25800v1)
+  > **TL;DR**: Investigates how baseline configurations and vLLM version changes affect multi-LoRA serving evaluations. Analyzes code from published systems and runs experiments measuring baseline performance variance. Shows that baseline configuration alone can alter 'goodput' by up to 1.4x and 7x against default settings.
+* `agent` `serving` `hardware` [Benchmarking the Energy of Successful AI Goals on the NVIDIA GB10: Readings, Trust and a Public Leaderboard](http://arxiv.org/abs/2612.26400v1)
+  > **TL;DR**: Proposes A-LEMS, a system for benchmarking the energy efficiency of LLM agents by measuring successful goal completion. Measures energy consumption across 15 hardware counters on the NVIDIA GB10, finding agents use 3.6-5.1x more chip energy per successful goal than single API calls.
+
 ### 2026-12-15
 * `offloading` `hardware` `serving` [PACE: PCIe Arbitration for Co-located GPU Execution](http://arxiv.org/abs/2612.23957v1)
   > **TL;DR**: Addresses PCIe contention during co-located GPU execution. Proposes PACE, a credit-based arbiter using monitor threads for GPU-initiated accesses and a server process for CPU-initiated transfers. Co-locating DLRM inference with GNN training improves p99 latency by 3.8x and LLM inference throughput by 73%.
