@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2073-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.16-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2093-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.17-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,48 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-17
+* `serving` `MoE` `offloading` [Cov-EPLB: Covariance-Aware Expert Parallel Load Balancing](http://arxiv.org/abs/2612.28972v1)
+  > **TL;DR**: Addresses load imbalance in expert-parallel MoE LLM serving caused by step-to-step co-activation fluctuations. Proposes Cov-EPLB, a covariance-aware scheduler that minimizes variance via initial expert permutation and online swapping. Reduces serving latency by near-oracle levels on 8 B200 GPUs with zero memory overhead.
+* `kernel` `serving` [SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads](http://arxiv.org/abs/2612.28884v1)
+  > **TL;DR**: Presents SieveTok, a stateless, bit-for-bit exact GPU tokenizer for LLM systems. It uses bit-parallel regex masks and an L2 lookup to resolve tokens, separating batch and online workloads on GPU SMs. Achieves sub-millisecond median latency for 1 MiB prompts and 13.5-19.5x speedup over prior GPU kernels.
+* `MoE` `networking` `kernel` [DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces](http://arxiv.org/abs/2612.28874v1)
+  > **TL;DR**: Proposes DIC to decouple GPU-initiated communication from RNIC control for MoE inference. DIC uses a CORD descriptor in GPU memory that is translated to WQEs by a NIC-local executor, removing host proxy threads. Achieves 20.3µs mean round-trip latency, a 6.1µs improvement over vendor IBGDA.
+* `serving` `MoE` `offloading` [TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models](http://arxiv.org/abs/2612.28716v1)
+  > **TL;DR**: Proposes TwinCore, a system for exact CPU-GPU heterogeneous serving of MoE models that offloads experts to CPU. It uses AVX2 arithmetic to match GPU logits bit-for-bit, enabling shared KV caches. Achieves 2.34x higher throughput and 41.81% lower time to first token compared to staging.
+* `training` `scheduling` [DeciTrain: Scheduling Decentralized LLM Training with Specialized Decision Models](http://arxiv.org/abs/2612.28692v1)
+  > **TL;DR**: Proposes DeciTrain, a scheduler for decentralized LLM training that uses specialized decision models to select configurations. It employs a compiler, orchestrator, and feedback calibrator to manage invocation and calibration. Reduces mean job completion time by 15.5% over baselines.
+* `serving` `MoE` `offloading` [Hiding the MoE All-Reduce Behind the CPU Experts: Early Reduction for Multi-GPU Tensor-Parallel Hybrid Inference](http://arxiv.org/abs/2612.28329v1)
+  > **TL;DR**: Addresses the latency bottleneck of waiting for CPU experts during hybrid MoE inference with tensor parallelism. Proposes early reduction, which performs the GPU all-reduce concurrently with CPU computation. Reduces time per output token by 3.6-5.9% by recovering up to 92% of the MoE all-reduce cost.
+* `RL` `multi-modal` [Beyond Stage Isolation: Cross-Stage Encoder Reuse and I/O--Compute Orchestration for Open-Loop VLA RL Post-Training](http://arxiv.org/abs/2612.28239v1)
+  > **TL;DR**: Optimizes the multi-stage workflow for vision-language-action (VLA) reinforcement learning post-training. Proposes cross-stage encoder reuse and a graph-based I/O-compute orchestrator to reduce redundancy and overlap operations. Achieves up to 2.80x speedup over baseline systems.
+* `MoE` `serving` [RouteSizer: Sizing Wide Expert Parallelism from Routing Statistics in Mixture-of-Experts Inference](http://arxiv.org/abs/2612.28236v1)
+  > **TL;DR**: Presents RouteSizer for optimizing MoE inference by predicting GPU load and expert access patterns from routing statistics. The method uses a Monte Carlo estimate to predict the busiest rank's load within a few percent, enabling better replication balancing and system sizing.
+* `training` `kernel` [Composable and Exact Context Parallelism for Million-Token LLM Training](http://arxiv.org/abs/2612.28227v1)
+  > **TL;DR**: Proposes Composable Context Parallelism, a method to combine different sequence partitioning schemes for million-token LLM training modules. It ensures numerical exactness by defining per-module dependency contracts and composition rules. Achieves up to 2x reduction in memory and step time at 512K-1024K tokens.
+* `RL` `training` `kernel` [SAKI-RL: Kernel-Independent Sampling-Time Alignment for Aggressive Reinforcement Learning Rollouts](http://arxiv.org/abs/2612.28051v1)
+  > **TL;DR**: Reduces RL training time by decoupling token proposal and verification. Proposes SAKI-RL, which uses a small proposer model for fast rollouts and a verifier to control training data, avoiding computation-bound stalls. Shrinking the proposer from 1.5B to 0.5B cuts training time by 31.2% while maintaining reward quality.
+* `serving` `agent` `offloading` [ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents](http://arxiv.org/abs/2612.27994v1)
+  > **TL;DR**: Addresses inefficiency in LLM agent serving caused by tool execution blocking GPU memory. Proposes ToolKV, a system that forecasts KV cache needs and performs two-stage offloading/prefetching based on agent program state. Reduces mean model-serving time by 34.1-47.9% compared to Continuum.
+* `training` [StallRelay: Separating Stall Detection from Recovery in Distributed Training](http://arxiv.org/abs/2612.27823v1)
+  > **TL;DR**: Presents StallRelay, a system to decouple hang detection from recovery in distributed training. It correlates multiple system-level health signals to generate verdicts, allowing applications to make informed recovery decisions. Achieves a median 68.6 ms latency for detecting a reduce-op mismatch.
+* `serving` `offloading` `quantization` [Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression](http://arxiv.org/abs/2612.27765v1)
+  > **TL;DR**: Proposes AOD, a KV cache compression method that minimizes distortion visible to future tokens rather than just current outputs. Uses mixed-precision allocation guided by append-observational distortion. Achieves a 10-12% reduction in next-token KL divergence while reducing KV storage by 4x.
+* `training` `serving` `MoE` [NuXS: Efficient Execution of Adaptive-Compute MoEs](http://arxiv.org/abs/2612.27681v1)
+  > **TL;DR**: Presents NuXS, a system for efficient execution of adaptive-compute Mixture-of-Experts (MoE) models. It introduces null-cycling, null-aware kernels, and expert parallelism to avoid computation for null expert assignments. Reduces MoE layer latency by 35.2% in training and up to 43.6% in serving compared to standard top-K routing.
+* `training` `kernel` `agentic` [Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop](http://arxiv.org/abs/2612.28558v1)
+  > **TL;DR**: Presents ELSA, a runtime for autonomous online evolution of LLM-generated system policies without human review. It sandboxes policy code, validates decisions against mechanized proofs, and migrates state for live updates. Achieves attention speedups of 1.20-1.92x and end-to-end training speedups of 1.27-1.94x.
+* `training` `offloading` `sparse` [Graft: Scaling Gaussian Splatting Training through Gradient Factorization](http://arxiv.org/abs/2612.28181v1)
+  > **TL;DR**: Addresses the low GPU utilization in host-offloaded 3D Gaussian Splatting training. Proposes Graft, which uses gradient factorization and fused updates to reduce host traffic, overlapping computation and communication. Achieves geometric-mean throughput speedups of 3.27x over GS-Scale.
+* `serving` `agent` [Weir: Elastic Serving of Test-Time Search under Quality-Aware SLOs](http://arxiv.org/abs/2612.28028v1)
+  > **TL;DR**: Presents Weir, a serving layer that dynamically adapts the search budget for test-time LLM search programs under changing load to meet quality-aware SLOs. It prioritizes search units without judge scores, using fidelity to minimize SLO violations. Achieves up to 2x higher SLO attainment than static systems.
+* `serving` `agent` `edge` [Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices](http://arxiv.org/abs/2612.28004v1)
+  > **TL;DR**: Addresses thermal-induced latency for LLM-based tool-calling agents on fanless devices. Proposes CoolFill, a co-serving layer that harvests early tool-wait capacity and schedules cooling holds to avoid GPU throttling. Reduces median post-tool time-to-first-token by 19.2% while retaining 91.5% of background task latency reduction.
+* `edge` `offloading` `serving` [Contention-Aware On-Device LLM Inference with Quality-Predicted KV Cache Compression](http://arxiv.org/abs/2612.27983v1)
+  > **TL;DR**: Improves on-device LLM inference under resource contention with co-running applications. Proposes a runtime that dynamically compresses the KV cache using a Quality Cost Function to predict compression impact. Reduces game frame rate drops from 58.1% to <=4.4% and prevents out-of-memory terminations.
+* `serving` `offloading` `edge` [Chigusa: Efficient Multiprogramming for Local Generative AI Applications with Cooperative Runtimes](http://arxiv.org/abs/2612.27712v1)
+  > **TL;DR**: Proposes Chigusa, a system for multiprogramming on-device GenAI applications. It coordinates heterogeneous runtimes via a narrow interface to dynamically reconfigure model-aware offloading strategies. Reduces interactive latency by 1.7x and improves background throughput by 1.45x over GPU sharing.
+
 ### 2026-12-16
 * `serving` `offloading` `MoE` [CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism for Long-Context LLM Serving](http://arxiv.org/abs/2612.26616v1)
   > **TL;DR**: Addresses the KV cache capacity bottleneck in context-parallel (CP) LLM serving for long contexts. Proposes CP-KV Sharding, a page-orthogonal design with block striping and layer-ahead prefetching. Increases HBM capacity by 6.68x and cuts Time-To-First-Token (TTFT) by up to 2.43x.
