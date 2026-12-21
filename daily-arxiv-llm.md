@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2093-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.19-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2109-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.20-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,40 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-18
+* `serving` `kernel` [Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving](http://arxiv.org/abs/2612.31105v1)
+  > **TL;DR**: Proposes a speculative decoding method to utilize padding tokens in fixed-shape LLM execution for deterministic serving. The system adaptively selects batch-wide drafting depth and per-request verification lengths to reuse padding positions for speculation. Achieves 37.9-59.6% lower mean latency and 1.53x higher decode efficiency versus CoRun.
+* `MoE` `edge` `quantization` [Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference](http://arxiv.org/abs/2612.31103v1)
+  > **TL;DR**: Investigates how to optimize on-device MoE inference by jointly adapting expert count and precision per token. Proposes a runtime system with calibration-aware error prediction and phase-aware budget control. Achieves 2.25-4.15x decoding speedup and 49.9-73.8% energy reduction vs. 4-bit quantization on edge devices.
+* `kernel` `hardware` [AIEHalide: Compiling Halide to Spatial NPU Dataflow with Constrained Autoscheduling](http://arxiv.org/abs/2612.30896v1)
+  > **TL;DR**: Presents AIEHalide, a compiler for mapping Halide programs to spatial NPUs with explicit dataflow. It automates tile placement, data movement, and DMA generation under scratchpad constraints using an autoscheduler. Achieves 5.42 TOPS (53% of peak) on an AMD XDNA NPU for int8 GEMM.
+* `serving` `agent` `offloading` [Obligo: Serving Hybrid LLM Agents via Recovery Obligations](http://arxiv.org/abs/2612.30793v1)
+  > **TL;DR**: Presents Obligo, a system for serving hybrid LLM agents that uses recovery obligations for KV cache admission control, enabling efficient prefix reuse and suffix trimming during tool waits and context edits. Increases mean peak online goodput by 14-31% over FlashStates and improves SLO attainment by up to 29.3 percentage points.
+* `hardware` `kernel` [DYNAMO: An Elastic Architecture for Acceleration of Emerging AI Workloads](http://arxiv.org/abs/2612.30573v1)
+  > **TL;DR**: Proposes DYNAMO, an elastic compute-bandwidth architecture to handle dynamic compute- and memory-bound phases in AI workloads. It uses 3D DRAM to dynamically reconfigure banks between storage and compute roles, minimizing data movement. Achieves 4.5x higher throughput and 6.4x better energy efficiency vs. GPU.
+* `kernel` `training` `hardware` [FlashAttention Backward Pass on a NoC-Connected Core Grid](http://arxiv.org/abs/2612.30497v1)
+  > **TL;DR**: Presents a compute-bound FlashAttention-2 backward pass kernel optimized for NoC-connected cores. Uses a scheduling strategy to avoid atomic ops and balance work while minimizing main memory access via SRAM-block mapping. Achieves runtime as low as half the bandwidth-based minimum time of main-memory-communicating implementations.
+* `serving` `kernel` [Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel](http://arxiv.org/abs/2612.30452v1)
+  > **TL;DR**: Proposes Spec-MK, a persistent MegaKernel that fuses draft and target model operations for speculative decoding to overlap execution. The method prearranges fallback chains and uses window scheduling to reduce waits. Achieves 1.24–1.55x speedup over vLLM on a single GPU.
+* `video` `kernel` `serving` [CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models](http://arxiv.org/abs/2612.30404v1)
+  > **TL;DR**: Proposes CueKernel, an ahead-of-time scheduler and persistent GPU megakernel for low-latency, action-conditioned video world models. It optimizes denoising pass execution by pre-planning tasks and partitioning workloads. Achieves 1.30-1.37x speedup over torch.compile and sustains 15 FPS using 42% fewer SMs.
+* `training` `serving` `agent` [SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow](http://arxiv.org/abs/2612.30126v1)
+  > **TL;DR**: Proposes SOCR, a scheduler for recursive self-improvement workflows that models tasks as graphs to apply CPU/cluster strategies like critical-path priority. In simulation, it reduces makespan by 9.7% compared to a first-ready baseline.
+* `serving` `networking` [Transforming the Cloud into a Planet-Scale Computer Without Regional Boundaries](http://arxiv.org/abs/2612.30061v1)
+  > **TL;DR**: Proposes the Global Service Placer to automate deployment of services across global cloud regions, optimizing for latency SLOs, throughput, and cost. It handles placement and traffic routing autonomously. Achieves a median GPU savings of 41% for managed ML inference models.
+* `serving` `offloading` `kernel` [Reducing KV Cache Restoration Stalls in LLM Serving](http://arxiv.org/abs/2612.29939v1)
+  > **TL;DR**: Addresses KV cache restoration stalls that harm LLM serving latency. Proposes Perry, a restoration engine that isolates transfers and aggregates copies into large DMA operations. Reduces mean TTFT by 15%-96% compared to state-of-the-art approaches.
+* `agent` `serving` `storage` [Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes](http://arxiv.org/abs/2612.29884v1)
+  > **TL;DR**: Presents Sandswap, a compute-disk decoupled tinyVM pooling system to minimize start-up latency for AI agent sandboxes. It uses stateless execution slots and hot-swaps agent filesystems via virtio-fs. Achieves a cold P95 start-up time of 1.99-2.19 ms, a 250x improvement over existing systems.
+* `serving` `offline` [Orchelio: Priority-Aware, Prompt-Blind Routing across Local and Commercial LLMs](http://arxiv.org/abs/2612.29874v1)
+  > **TL;DR**: Proposes Orchelio, a prompt-blind router that classifies requests into categories to select the most suitable local or commercial LLM based on a user-defined priority (quality, cost, speed). The system retains 95-98% accuracy at 2-20% of the cost compared to always using the most expensive model.
+* `storage` `quantization` [QHub : A Cost-Efficient Model Hub for Quantized Models](http://arxiv.org/abs/2612.29813v1)
+  > **TL;DR**: Addresses high storage cost of multiple quantized model variants on hubs. Proposes QHub, storing one base variant and representing others via scales and compact residuals for on-demand reconstruction. Reduces monthly storage costs by 63% for GGUF models.
+* `serving` `agent` [iMS Priority: A Resilient Scheduler for Chains of Intelligent Microservices](http://arxiv.org/abs/2612.29803v1)
+  > **TL;DR**: Addresses inefficient scheduling for LLM-based agent workflows with dependent calls. Proposes iMS Priority, a multi-level feedback queue scheduler that predicts agent execution patterns and uses a learned policy to prioritize requests. Achieves lower latency than stock vLLM and Autellix on a mixed load of Chat, ReAct, and LATS agents.
+* `agentic` `storage` `kernel` [SnapWeave: Cross-Snapshot Page Sharing for Agent Sandboxes](http://arxiv.org/abs/2612.30388v1)
+  > **TL;DR**: Investigates how to reduce memory footprint for AI agent sandboxes using memory snapshots. Proposes SnapWeave, a page fault routing system that shares cached pages across immutable, reflinked snapshot files via an offline index. Reduces mean execution memory footprint by 9.9-30.6% for concurrent VMs versus standard restoration.
+
 ### 2026-12-17
 * `serving` `MoE` `offloading` [Cov-EPLB: Covariance-Aware Expert Parallel Load Balancing](http://arxiv.org/abs/2612.28972v1)
   > **TL;DR**: Addresses load imbalance in expert-parallel MoE LLM serving caused by step-to-step co-activation fluctuations. Proposes Cov-EPLB, a covariance-aware scheduler that minimizes variance via initial expert permutation and online swapping. Reduces serving latency by near-oracle levels on 8 B200 GPUs with zero memory overhead.
