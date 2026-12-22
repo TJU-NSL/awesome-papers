@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2109-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.20-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2135-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.21-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,62 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-20
+* `agentic` `serving` `edge` [Diluted, Not Removed: How System Limits Slow Down AI Coding Agents](http://arxiv.org/abs/2612.33685v1)
+  > **TL;DR**: Investigates how CPU, memory, and process limits on cloud containers impact the performance of AI coding agents. Uses kernel tracing and replay analysis to model the dilution of system-induced slowdowns by model waiting time. Shows a 1.8-2.6x user-perceived slowdown at a quarter-core limit versus a 3.9-4.8x machine work slowdown.
+* `serving` `offloading` `kernel` [CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving](http://arxiv.org/abs/2612.33453v1)
+  > **TL;DR**: Examines PCIe bandwidth contention collapse in LLM serving from concurrent D2D collectives and host-device copies. Proposes CoordFlow, a scheduler with time-shared link scheduling and preemptible pipelining. Achieves 1.11-2.16x speedup in Time-to-First-Token over vLLM.
+* `serving` `offloading` `kernel` [RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs](http://arxiv.org/abs/2612.32713v1)
+  > **TL;DR**: Addresses efficient multi-LLM serving on rack-scale GPUs where collective model footprint exceeds memory. Proposes RackRelay, a system with millisecond-level engine migration, multi-tier memory management, and dynamic rack scheduling. Achieves 96.16% joint SLO attainment serving 32 models on 8 GPUs.
+* `serving` `edge` `offloading` [Inference State Shapes Future Execution: A Shared, Foreground-Aware Model Service for Personal Devices](http://arxiv.org/abs/2612.32702v1)
+  > **TL;DR**: Proposes Encore, a shared model service for personal devices that values and manages inference state (KV cache) to reduce latency and foreground disruption. By retaining states based on time saved and foreground contention, it achieves up to 4.3x faster session resumes and reduces foreground jank by up to 91%.
+* `agent` `serving` `edge` [Diluted, Not Removed: How System Limits Slow Down AI Coding Agents](http://arxiv.org/abs/2612.33685v1)
+  > **TL;DR**: Investigates how CPU and memory limits in cloud containers affect AI coding agent performance. Uses kernel tracing across 2,199 runs to characterize limit impacts and proposes a cost estimation model. Agents on a quarter-core CPU saw 1.8-2.6× longer user wait times despite 3.9-4.8× longer machine work.
+* `serving` `offloading` `storage` [NexKV: Cost-Efficient Long-Context LLM Serving with SmartNIC-Based Context Memory Storage](http://arxiv.org/abs/2612.33383v1)
+  > **TL;DR**: This paper addresses the context memory explosion in long-context LLM serving. NexKV proposes a system that offloads context storage to a SmartNIC-managed flash array, using a hybrid index and bandwidth-aware selective token retrieval. It achieves up to 6.6× improvement in TTFT over full-context retrieval with minimal quality loss.
+* `agentic` `offloading` `serving` [Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling](http://arxiv.org/abs/2612.33167v1)
+  > **TL;DR**: Addresses GPU memory pressure from KV caches in agentic LLM workloads. Proposes MIA, which uses the LLM to generate semantic hints for intelligent hierarchical KV cache scheduling. Reduces mean TTFT and JCT by up to 28.7% and 9.1% vs. vLLM.
+* `serving` `offloading` `multi-modal` [RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs](http://arxiv.org/abs/2612.32713v1)
+  > **TL;DR**: Investigates how to efficiently serve a large catalog of LLMs on rack-scale GPUs with skewed, dynamic demand. Proposes RackRelay, which enables fast model migration and preemption, and manages weights across five memory tiers. Serves 32 models on 8 GPUs with 96.16% joint SLO attainment.
+* `serving` `edge` `offloading` [Inference State Shapes Future Execution: A Shared, Foreground-Aware Model Service for Personal Devices](http://arxiv.org/abs/2612.32702v1)
+  > **TL;DR**: Presents Encore, a shared model service for personal devices that dynamically values and manages inference state (KV cache, encoded images) to reduce latency and foreground app disruption. It achieves up to 4.3x faster session resumption and a 91% reduction in foreground jank rate.
+
+### 2026-12-19
+* `agent` `serving` [SymbioSys: Co-Adapting Agentic Workflows and LLM Serving Capacity](http://arxiv.org/abs/2612.32668v1)
+  > **TL;DR**: Proposes co-adapting agentic workflows and LLM serving to optimize job completion time and cost. SymbioSys uses offline-learned task understanding and execution experience for lightweight online adaptation of workflows and model selection. Achieves up to 2.5x lower mean JCT than the fastest baseline while matching quality.
+* `serving` `offloading` [Construct Before You Repair: Surrogate Contexts for Non-Prefix KV Cache Reuse](http://arxiv.org/abs/2612.32638v1)
+  > **TL;DR**: Proposes SurroKV, a cache construction method for non-prefix KV cache reuse that encodes text chunks behind a surrogate context to reduce attention mismatch. Improves accuracy by 2.1%-12.7% on benchmarks with no added online latency.
+* `kernel` `training` `serving` [Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs](http://arxiv.org/abs/2612.32631v1)
+  > **TL;DR**: Presents STEP, a composable performance model for coupling program transformations with kernel scheduling on multi-engine NPUs. Models DAGs of operations to derive latency and utilization, avoiding exhaustive profiling. Achieves 859x faster evaluation than profiling and improves Qwen-8B TTFT by 2.3x.
+* `serving` `quantization` `MoE` [Admission Before Arithmetic: Scaling and Anti-Scaling in LLM Inference](http://arxiv.org/abs/2612.32537v1)
+  > **TL;DR**: Investigates how lower-precision quantization (like NVFP4) affects LLM serving throughput via resource trade-offs between model size and arithmetic speed. Proposes a resource accounting model that predicts admission capacity. NVFP4 enables up to 4x fewer GPUs and 5.1x higher throughput per GPU compared to BF16.
+* `serving` `diffusion` `multi-modal` [Rosace: Serving Many Few-Step Diffusion Models for Image Generation and Editing](http://arxiv.org/abs/2612.32299v1)
+  > **TL;DR**: Presents Rosace, a system for serving multiple few-step diffusion models on multi-GPU nodes under memory constraints. It employs model partitioning and streaming execution to share weights across GPUs for dynamic scaling. Achieves up to 56.2 points higher SLO attainment and handles 5.7x more load than baselines.
+* `serving` `edge` `kernel` [ElasticSched: SLO-Aware Spatio-Temporal Scheduling for Concurrent Edge GPU Inference](http://arxiv.org/abs/2612.32288v1)
+  > **TL;DR**: Addresses GPU contention when serving multiple DNN inference applications on edge devices. Proposes ElasticSched, a scheduler that jointly optimizes temporal command release and spatial GPU allocation based on SLOs. Improves deadline hit rate by up to 31.9 percentage points while adding only 1.5-4.3% latency overhead.
+* `serving` `networking` `offloading` [Sublet: Online LLM Replica Placement over Revocable GPU Leases](http://arxiv.org/abs/2612.32187v1)
+  > **TL;DR**: Proposes Sublet, a system for placing LLM replicas on revocable GPU leases across networked sites to meet latency SLAs. It uses a notice-aware, critical-ratio renting algorithm within a projected safety guard. Saves a median of 46.2% of the all-fallback baseline cost.
+* `diffusion` `edge` `kernel` [MobiDraft-DiT: Speculative Decoding for Diffusion Transformers on Mobile SoCs](http://arxiv.org/abs/2612.32061v1)
+  > **TL;DR**: Reduces latency for DiT-based text-to-image generation on mobile SoCs. Proposes MobiDraft-DiT with risk-based selective verification, cached residual reuse, and GPU-NPU co-scheduling. Achieves a 2.96x denoising speedup on SM8650 over a target-only baseline.
+* `offloading` `serving` [FlashUVM: Rethinking Unified Virtual Memory on CPU-GPU Superchips](http://arxiv.org/abs/2612.32038v1)
+  > **TL;DR**: Improves CPU-GPU memory offloading for LLM inference by redesigning UVM for superchip interconnects. Proposes FlashUVM with pre-initialized pinned memory, spatial locality exploitation, and pattern-based prefetching. Achieves 3.68x higher interconnect bandwidth and 44.4% lower latency per token on MoE models.
+* `serving` `offloading` `kernel` [Infmem: Unified and Adaptive Memory Management for LLM Inference](http://arxiv.org/abs/2612.32023v1)
+  > **TL;DR**: Investigates dynamic memory management for LLM inference under resource constraints. Proposes Infmem, a system that dynamically offloads and reallocates memory for weights, KV cache, and activations based on workload. Achieves up to 6.14x performance gain over static allocation.
+* `edge` `serving` `agentic` [When Can a Screen Assistant Act? Scheduling Visual Checks and Report Edits on One GPU](http://arxiv.org/abs/2612.31942v1)
+  > **TL;DR**: Investigates how to schedule multimodal LLM tasks (reading screen frames, editing reports) on a single GPU. Proposes an interleaved scheduling strategy for visual checks and text edits with dependency management. Reduces median edit delay from 359 ms to 78 ms.
+* `serving` `offloading` `kernel` [MonoKV: A SuperPOD-Native Unified KVCache Pool for Efficient LLM Serving](http://arxiv.org/abs/2612.31925v1)
+  > **TL;DR**: Investigates how to eliminate KV cache duplication and fragmentation in distributed LLM serving. Proposes MonoKV, a unified KV cache pool across prefill/decode workers using SuperPOD-native shared memory, two-tier metadata, and device-driven engine. Achieves 2.90x higher throughput than Mooncake+HiSparse while reducing TTFT by up to 71.5%.
+* `serving` `kernel` [Sandglass: One Narrow Waist, Many GPU Sharing Policies](http://arxiv.org/abs/2612.31910v1)
+  > **TL;DR**: Explores flexible GPU sharing policies for kernels with dynamic resource demands. Proposes Sandglass, a system that decouples policies from execution using a resource window abstraction for cooperative and elastic resource management. Reduces foreground tail latency by up to 64% while maintaining background throughput.
+* `training` `hardware` `storage` [Beyond the Fence Line: The Land Use Impact of AI Datacenters](http://arxiv.org/abs/2612.31883v1)
+  > **TL;DR**: Presents FENCE, a framework for quantifying the on-site and off-site land use impact of AI datacenters. It allocates grid power-plant land based on peak demand contribution, weighted by ecoregion sensitivity. For 10 GW of new capacity, FENCE reduces land use impact by 36% without increasing carbon emissions.
+* `serving` `offloading` `kernel` [Portix: Efficient LLM Inference Rescheduling via Progressive KV Cache Migration](http://arxiv.org/abs/2612.31839v1)
+  > **TL;DR**: Addresses high latency from full KV cache transfer during LLM serving rescheduling. Proposes Portix, which enables progressive KV cache migration by resuming decoding after transferring only the temporally stable critical KV blocks. Reduces migration handoff latency by up to 6.89x and lowers P99 request latency by 27.1% on average.
+* `serving` `agent` `offloading` [ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving](http://arxiv.org/abs/2612.31797v1)
+  > **TL;DR**: Investigates how to reduce task completion time for memory-constrained LLM agent serving. Proposes ORAS, which uses opportunistic runahead scheduling with memory-aware bypass and speculative decoding using a CPU-offloaded KV cache. Reduces average task completion time by up to 2.73x compared to vLLM with LMCache.
+* `MoE` `offloading` `quantization` [MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading](http://arxiv.org/abs/2612.32217v1)
+  > **TL;DR**: Addresses the PCIe transfer bottleneck in MoE expert offloading. Proposes MoE-Suika, which reuses a quantized draft model on the GPU as side information to send only residual data from the host. Achieves 1.07x-1.51x throughput improvement over baselines by reducing median weight restoration time by 4.6x.
+
 ### 2026-12-18
 * `serving` `kernel` [Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving](http://arxiv.org/abs/2612.31105v1)
   > **TL;DR**: Proposes a speculative decoding method to utilize padding tokens in fixed-shape LLM execution for deterministic serving. The system adaptively selects batch-wide drafting depth and per-request verification lengths to reuse padding positions for speculation. Achieves 37.9-59.6% lower mean latency and 1.53x higher decode efficiency versus CoRun.
