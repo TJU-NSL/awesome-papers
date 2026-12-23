@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2135-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.21-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2165-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.22-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,70 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-22
+* `serving` `offline` [ReSyst: Model-Agnostic Systematic Coded Inference with Generalized Reed-Solomon Decoding](http://arxiv.org/abs/2612.37644v1)
+  > **TL;DR**: Presents ReSyst, a fault-tolerant coded inference scheme using Generalized Reed-Solomon decoding. It sends queries to systematic and parity workers, enabling exact recovery for affine models and mitigating coding mismatch for nonlinear models. Outperforms the ApproxIFER baseline by up to 27.1 percentage points in accuracy under faults.
+* `serving` `training` `offloading` [Dedicated Results Without Dedicated GPUs: Whole-GPU Sharing with Dresha](http://arxiv.org/abs/2612.37091v1)
+  > **TL;DR**: Presents Dresha, a GPU-sharing system for LLM workloads that provides exclusive, high-performance windows via stream-boundary switching and elastic isolation. It enables co-scheduling of latency-sensitive services and burst tests, allowing tests to run within 1% of dedicated GPU performance while meeting service SLOs.
+* `kernel` `sparse` `hardware` [Duet-SpMM: Co-Designing Sparse Formats and Hierarchical Workload Partitioning for NPUs](http://arxiv.org/abs/2612.37080v1)
+  > **TL;DR**: Addresses inefficient sparse-dense matrix multiplication (SpMM) on dual-engine NPUs. Proposes Duet-SpMM, a framework that co-designs sparse formats and hierarchical workload partitioning using a cost model considering data and scheduling overheads. Achieves geometric mean speedups up to 3.91x over NPU SpMM baselines.
+* `serving` `MoE` `networking` [Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving](http://arxiv.org/abs/2612.37069v1)
+  > **TL;DR**: Questions the common practice of token count balancing for expert placement in MoE serving. Proposes an online system with a latency-driven evaluator and optimizer that tracks workload drift. Reduces end-to-end latency by up to 43.4% compared to token-balanced placements.
+* `serving` `offloading` `kernel` [Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes](http://arxiv.org/abs/2612.36934v1)
+  > **TL;DR**: Addresses the bottleneck of reloading KV-caches from host memory to GPU during LLM inference. Proposes Sluice, a scheduling system that optimizes host memory placement and prioritizes reloads over offloads. Reduces median time-to-first-token for reloading requests by 4.3-4.4x by achieving 428 GB/s transfer bandwidth.
+* `serving` `kernel` [MAGOS: An Autonomous Megakernel Agent for Jointly Optimizing Task Graphs, Operators, and Schedules](http://arxiv.org/abs/2612.36795v1)
+  > **TL;DR**: Aims to improve GPU utilization and reduce inference latency via megakernel execution. Proposes MAGOS, an autonomous agent that jointly optimizes the task graph, operator implementations, and worker schedule using a megakernel template and warp-level diagnostics. Achieves 1.02x to 1.45x decode-step speedup over vLLM/SGLang.
+* `serving` `offloading` [When Does Waiting Save Energy in Interactive LLM Serving?](http://arxiv.org/abs/2612.36686v1)
+  > **TL;DR**: Investigates when to wait versus dispatch requests to idle GPUs for energy-efficient LLM serving. Proposes Observable Slack Reservation (OSR), a scheduler that estimates tolerable delay per request to improve batching. Saves up to 10.88% energy while meeting latency targets.
+* `serving` `agent` [SAGER: Fine-Grained and Dynamic GPU Scheduling for SLM-Agent Serving](http://arxiv.org/abs/2612.36498v1)
+  > **TL;DR**: Addresses inefficient GPU resource allocation for Small Language Model (SLM) agents with dynamically changing computational demands. Proposes SAGER, a scheduling framework that jointly optimizes invocation placement and GPU partition allocation using MIG. Achieves up to 44.9x lower per-invocation latency compared to baselines.
+* `edge` `RAG` `storage` [Efficient On-Device Vector Retrieval with Matryoshka Adaptive Dimension](http://arxiv.org/abs/2612.36185v1)
+  > **TL;DR**: Improves on-device approximate nearest neighbor search for RAG by co-designing a flash-aligned runtime with prefix-guided progressive search to overcome storage I/O bottlenecks. Reduces latency by up to 7.36x at matched recall and DRAM budgets.
+* `training` `kernel` [ORBIT: Exact Symmetry Reduction for Distributed Training Simulation](http://arxiv.org/abs/2612.36121v1)
+  > **TL;DR**: Proposes ORBIT, a symmetry reduction method for distributed training simulation that replays one rank per equivalence class, preserving event timing. It reduces simulation cost by up to 92x in time and 72.8x in memory for 4,096-rank designs.
+* `training` `networking` `sparse` [CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism](http://arxiv.org/abs/2612.36109v1)
+  > **TL;DR**: Addresses the communication bottleneck in pipeline-parallel training under low bandwidth. Proposes CoverPipe, a scheme using input-adaptive sparsification to dynamically prioritize critical features and asynchronously transmit residuals. Outperforms compressed baselines in convergence speed under 8x-128x compression ratios on 60-500 Mbps networks.
+* `serving` `training` `kernel` [Dedicated Results Without Dedicated GPUs: Whole-GPU Sharing with Dresha](http://arxiv.org/abs/2612.37091v1)
+  > **TL;DR**: Addresses GPU underutilization from bursty test workloads requiring dedicated access. Proposes Dresha, a GPU-sharing layer with stream-boundary switching for millisecond-scale exclusive windows and elastic isolation. Achieves test timings within 1% of dedicated GPU performance while meeting service SLOs.
+
+### 2026-12-21
+* `training` `serving` `hardware` [When Power Is the Limit: Power-Aware Planning for LLM Training and Serving on AMD Instinct GPUs](http://arxiv.org/abs/2612.35957v1)
+  > **TL;DR**: Presents a power model and planner for LLM training/inference under data center power caps. Splits GPU power budgets between prompt and token generation for serving, and plans GPU counts for training. Achieves 1.76x higher token throughput than uniform power cap deployments at 40-70% rated power.
+* `hardware` `serving` `kernel` [Duet: Harmonizing Compute and Memory Demands for LLM Decoding](http://arxiv.org/abs/2612.35933v1)
+  > **TL;DR**: Addresses the mismatch between compute-bound and memory-bound operators in LLM decoding. Proposes Duet, a hardware-software co-design with a fissionable systolic array and inner-block pipelining to overlap execution. Achieves a 13.29x speedup and 70.25% energy reduction over a standard systolic array.
+* `training` `sparse` `kernel` [Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers](http://arxiv.org/abs/2612.35924v1)
+  > **TL;DR**: Addresses the challenge of scaling graph transformer training to billion-edge graphs. Proposes Asterism, a 3D hybrid parallel training system with custom fused sparse attention kernels. Achieves a 3.7x speedup over prior strategies on the Perlmutter supercomputer.
+* `serving` `MoE` `offloading` [H-OPT: Drafting Beyond Verification for Expert Caching in MoE Inference](http://arxiv.org/abs/2612.35846v1)
+  > **TL;DR**: Addresses the stalling of MoE inference due to expert offloading transfers. Proposes H-OPT, a system that uses speculative drafting to predict future expert accesses for prefetching and combines ranks with next-use order for eviction. Reduces mean time per output token by up to 17.5% compared to baselines.
+* `serving` `offloading` `agent` [CoPack-Agents: Zero-Swap Memory Reclamation and Phase-Aware KV Scheduling for Co-Located AI Agents](http://arxiv.org/abs/2612.35695v1)
+  > **TL;DR**: Addresses memory and scheduling bottlenecks for co-located AI agents using a local LLM. Proposes CoPack-Agents with zero-swap reclamation, tiered KV eviction (auto_belady), and VFT scheduling. Achieves 13.2% makespan improvement and 28.3% fewer NVMe reads compared to LRU+FCFS for N=48 agents.
+* `serving` `offloading` `kernel` [StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains](http://arxiv.org/abs/2612.35240v1)
+  > **TL;DR**: Proposes pooling memory across GPU replicas in large scale-up domains for LLM inference. StarInfer shares model weights and KV cache via cross-replica fetching, deadline-aware chunking, and distributed weight loading. Achieves up to 6.5x higher throughput than host-memory baselines on long-document QA.
+* `agent` `training` `storage` [AgentENV: Scaling Execution Environments for AI Agents](http://arxiv.org/abs/2612.35218v1)
+  > **TL;DR**: Addresses the challenge of efficient, stateful execution for AI agent training workloads. Proposes AgentENV, a platform using incremental checkpoints to decouple logical environment state from physical resources. Achieves 8.2-42.0x higher peak rollout throughput under a fixed memory budget compared to existing platforms.
+* `serving` `agent` `offloading` [Mixture of Components (MoC): Composable Models and Efficient Serving for Long-Horizon Physical AI Inference](http://arxiv.org/abs/2612.35034v1)
+  > **TL;DR**: Addresses inefficient model serving for long-horizon multi-step robotic tasks. Proposes MoC, a unified model with shared backbone and specialized heads, and MoC-Serve, a scheduler with affinity-aware component management for GPU residency. Achieves 1.26-3.33x lower task completion latency.
+* `kernel` `hardware` `RAG` [Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors](http://arxiv.org/abs/2612.34744v1)
+  > **TL;DR**: Addresses the high latency of top-k selection on vector processors in workloads like RAG. Proposes a multi-stage approximate algorithm with a fused vector dataflow and hardware-aware optimizer. Achieves 2.7-8.8× speedup over two-stage baseline on TPU v6e at 90% recall.
+* `serving` `offloading` `kernel` [FolioKV: State-Complete Prefix Reuse for Disaggregated Sparse-Attention Serving](http://arxiv.org/abs/2612.34721v1)
+  > **TL;DR**: Presents FolioKV, a system for disaggregated serving of sparse-attention models, ensuring prefix state completeness for efficient KV cache reuse. Its design includes selection-driven read-plan materialization and backing-aware reclamation. Reduces cold 1M-token TTFT by 44.6% and improves four-session wall time by 75.4% compared to a baseline.
+* `serving` `agent` `offloading` [ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back](http://arxiv.org/abs/2612.34404v1)
+  > **TL;DR**: Proposes ZipBack, a system for agentic LLM serving that combines a write-back policy with GPU-based lossless compression for the KV cache evicted to host memory. Reduces host memory requirements by 2-2.9x compared to write-through while meeting SLOs.
+* `serving` `networking` `kernel` [Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents](http://arxiv.org/abs/2612.34363v1)
+  > **TL;DR**: Addresses the inefficiency of sharing KV cache contexts between LLM agents in multi-agent services. Proposes CROSS, a method that co-schedules sender compute, network transfer, and receiver compute to select optimal cache migration strategies. Reduces time-to-first-token by up to 80.7% compared to state-of-the-art methods.
+* `agent` `serving` [O-Machine: Asynchronous Agent Harnesses for Persistent Intelligence](http://arxiv.org/abs/2612.34304v1)
+  > **TL;DR**: Presents O-Machine, an asynchronous agent harness that manages concurrent tasks with speculative execution and semantic commutativity checks to handle interruptions. It reduces quick-request latency by 11-18x and API cost by up to 55% compared to queueing.
+* `offloading` `edge` `serving` [Hierarchical Adaptive Token Offloading for Device-Edge Collaborative LLM Inference with Speculative Decoding](http://arxiv.org/abs/2612.34111v1)
+  > **TL;DR**: Proposes HATO, a hierarchical scheduler for device-edge LLM inference. Dynamically allocates resources between prefill and decode phases and controls draft-token offloading with speculative decoding. Achieves system-wide token throughput gains under varying loads and concurrent devices.
+* `kernel` `sparse` `quantization` [Fast and Accurate 2:4 Pruning with Per-Block Column Permutations](http://arxiv.org/abs/2612.33774v1)
+  > **TL;DR**: Improves accuracy of 2:4 sparsity pruning for LLMs by introducing per-block column permutations to reduce weight collisions. Co-designs a new sparse format with custom CUDA kernels for NVIDIA GPUs. Achieves Llama-2-7B perplexity of 7.9 on WikiText-2, outperforming per-matrix methods (9.9-12.1), with kernels running at 95-98% of cuSPARSELt speed.
+* `serving` `kernel` [ModelOS: Elevating Large Models to First-Class OS Abstractions](http://arxiv.org/abs/2612.35986v1)
+  > **TL;DR**: Presents ModelOS, a standalone OS with first-class model abstractions that unifies workload semantics with direct GPU control. By replacing Linux processes with Model Instances and Steps, it enables millisecond model context switches. Achieves up to 73.4x faster cold starts and 2.4x speedup for short requests compared to Linux serving engines.
+* `agent` `GUI` [CloudOpsBench: Evaluating AI Agents on Real-World Cloud Operations Tasks](http://arxiv.org/abs/2612.35297v1)
+  > **TL;DR**: Investigates the capability of AI agents to perform real-world cloud operations (DevOps) tasks. Presents CloudOpsBench, an evaluation framework using an AWS emulator to test agent performance. Results show the best agent configuration passes only 61% of tasks, with 84% of failures due to incomplete environment discovery.
+* `agentic` `storage` `training` [AgentENV: Scaling Execution Environments for AI Agents](http://arxiv.org/abs/2612.35218v1)
+  > **TL;DR**: Presents AgentENV, a sandbox platform for AI agents that decouples logical environment state from physical resources using incremental checkpointing. It accelerates snapshotting by 14.3× and increases rollout throughput by up to 42× under a fixed memory budget.
+
 ### 2026-12-20
 * `agentic` `serving` `edge` [Diluted, Not Removed: How System Limits Slow Down AI Coding Agents](http://arxiv.org/abs/2612.33685v1)
   > **TL;DR**: Investigates how CPU, memory, and process limits on cloud containers impact the performance of AI coding agents. Uses kernel tracing and replay analysis to model the dilution of system-induced slowdowns by model waiting time. Shows a 1.8-2.6x user-perceived slowdown at a quarter-core limit versus a 3.9-4.8x machine work slowdown.
