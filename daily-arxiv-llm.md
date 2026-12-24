@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2165-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.22-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2179-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.23-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,36 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-23
+* `serving` `hardware` `kernel` [Characterizing and Optimizing LLM Serving on Chiplet GPUs](http://arxiv.org/abs/2612.39729v1)
+  > **TL;DR**: Explores LLM serving performance anomalies on chiplet-based GPUs. Proposes a chiplet-aware serving system with transport selection, hardware-aware coordination, and topology-aware placement. Achieves up to 5.08x higher throughput and eliminates runtime crashes compared to a baseline.
+* `RL` `training` `serving` [Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness](http://arxiv.org/abs/2612.39594v1)
+  > **TL;DR**: Studies how to balance trainer and rollout node allocation for stable asynchronous RL in LLM post-training. Proposes a queueing model to analyze regimes and recommends balancing node ratios before setting staleness bounds. Achieves 1.80-2.15× higher throughput and 1.70-2.11× faster wall-clock time.
+* `serving` `offloading` `kernel` [SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving](http://arxiv.org/abs/2612.39579v1)
+  > **TL;DR**: Investigates how to coordinate KV cache I/O and GPU admission to improve time-to-first-token (TTFT). Proposes SluiceKV, a control plane with a Page Lifecycle Ledger and StreamRelease protocol for early read stopping. Achieves 94.38% TTFT target attainment (from 91.46%) and reduces disk read volume by 37.4%.
+* `serving` `kernel` `quantization` [TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving](http://arxiv.org/abs/2612.39491v1)
+  > **TL;DR**: Enables efficient serving of FP4-quantized LLMs on GPUs with only FP8 Tensor Cores. Proposes TensorBridge, which uses register-level operand construction and integer operations to translate FP4 weights for FP8 Tensor Cores. Achieves 1.15x higher throughput than vLLM CUTLASS W4A8.
+* `serving` `hardware` `agentic` [Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems](http://arxiv.org/abs/2612.39325v1)
+  > **TL;DR**: Investigates when heterogeneous AI-HPC accelerators improve performance under power constraints. Proposes an analytical evaluator with vendor-specific connectivity and transfer costs calibrated to measurements. For LLM serving, combining GPU prefill with wafer-scale decoding shows a 1-4% improvement, while sensitive workloads can see a 19% gain or 10% loss.
+* `serving` `agentic` `offloading` [Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving](http://arxiv.org/abs/2612.38927v1)
+  > **TL;DR**: Investigates metastability in agentic LLM serving caused by KV cache capacity exhaustion. Proposes RampMeter, an admission controller that estimates per-session KV demand to prevent overload. Restores almost 90% of calls within SLOs under bursty workloads, preventing performance collapse.
+* `serving` `MoE` `kernel` [Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations](http://arxiv.org/abs/2612.38926v1)
+  > **TL;DR**: Profiles batch-1 serving bottlenecks for a 552B sparse MoE model, identifying memory bandwidth as the key wall. Proposes and evaluates kernel-level optimizations and approximations like a 4-layer causal core and LogSumExp gradient, achieving up to 28.5% speedup and breaking a 509-token latency barrier.
+* `serving` `quantization` `kernel` [Locating the Errors That Matter in a Quantized KV Cache](http://arxiv.org/abs/2612.38796v1)
+  > **TL;DR**: Investigates why different KV cache quantization errors have vastly different impacts on LLM reasoning accuracy. Proposes a method to identify and protect only the most critical keys (first layer) from quantization. KeepL0 implementation in vLLM retains 98.25% FP8 capacity with <1% throughput drop.
+* `serving` `offloading` `kernel` [Atrium: Toward Oracle-Level KV Cache Management](http://arxiv.org/abs/2612.38356v1)
+  > **TL;DR**: This paper addresses the low KV cache hit rate and redundant data movement in disaggregated LLM serving. It proposes Atrium, a unified cache manager that treats GPU and host memory as a single exclusive hierarchy, using one-sided transfers for prefill. The system achieves 99.1-100% of the oracle hit rate and increases maximum throughput by up to 1.68x.
+* `training` `MoE` `kernel` [DynAI: Coupled Dynamic Behavior Synthesis for Frontier LLM System Simulation](http://arxiv.org/abs/2612.38243v1)
+  > **TL;DR**: Addresses inaccurate simulation of frontier LLM systems by modeling coupled dynamics like MoE routing and speculative decoding. Proposes DynAI, a two-stage framework that extracts behavioral patterns and synthesizes traces for configurable hardware simulation. Reduces P99 step-latency error from -44.2% to -2.3% for a 671B MoE model.
+* `agent` `serving` [Agentic Sandboxes in the Wild: Workloads, Resource Use, and Failures](http://arxiv.org/abs/2612.38219v1)
+  > **TL;DR**: Presents ROCK, a cluster service for agentic AI that provides isolated, stateful sandboxes. It optimizes for fast startup under fan-out and layered failure containment. Analysis of production traces shows resource allocation is sparse, with creation paths requiring burst handling.
+* `kernel` `serving` `sparse` [Self-Sampling Guess-Verify-Refine: Fast and Exact Top-K Selection for Long-Context Sparse Attention across GPU Generations](http://arxiv.org/abs/2612.38217v1)
+  > **TL;DR**: Proposes self-sampling Guess-Verify-Refine, a fast exact top-K selection algorithm for sparse attention in long-context LLMs. It uses a sample-guided histogram to minimize data movement. Achieves 4.98-6.10x geometric-mean speedup over radix selection on H100/B200 GPUs.
+* `serving` `networking` [What Verifiers Miss and What They Must Tolerate in Sharded LLM Inference](http://arxiv.org/abs/2612.38215v1)
+  > **TL;DR**: Investigates security vulnerabilities in verified, pipeline-sharded LLM inference. Analyzes how providers can hide harmful changes in activations, exploiting blind spots in projection-based checks or numerical tolerances. Demonstrates an attack that harms output on up to 258 of 260 prompts on Qwen3-8B.
+* `serving` `hardware` `kernel` [Characterizing and Optimizing LLM Serving on Chiplet GPUs](http://arxiv.org/abs/2612.39729v1)
+  > **TL;DR**: Investigates performance anomalies in LLM serving on chiplet-based GPUs. Proposes a chiplet-aware system with topology-aware placement and hardware-aware synchronization. Achieves up to 5.08x higher throughput and 16.3x lower tail latency compared to a colocated baseline.
+
 ### 2026-12-22
 * `serving` `offline` [ReSyst: Model-Agnostic Systematic Coded Inference with Generalized Reed-Solomon Decoding](http://arxiv.org/abs/2612.37644v1)
   > **TL;DR**: Presents ReSyst, a fault-tolerant coded inference scheme using Generalized Reed-Solomon decoding. It sends queries to systematic and parity workers, enabling exact recovery for affine models and mitigating coding mismatch for nonlinear models. Outperforms the ApproxIFER baseline by up to 27.1 percentage points in accuracy under faults.
