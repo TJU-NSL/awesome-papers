@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2179-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.23-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2191-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.24-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,32 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-24
+* `training` `sparse` [PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training](http://arxiv.org/abs/2612.40826v1)
+  > **TL;DR**: Presents PanPipe, a sequence pipeline parallelism framework for long-context LLM training that handles heterogeneity from various attention mechanisms. It uses a bi-level solver with a unified cost model to minimize the 1F1B slot-duration bound. Achieves up to 1.45x speedup over Megatron.
+* `training` `serving` [TorchSpec: A Framework for Disaggregated Speculative Decode Training](http://arxiv.org/abs/2612.40677v1)
+  > **TL;DR**: Presents TorchSpec, a disaggregated framework that separates target model inference and draft model training into separate GPU pools to efficiently generate and stream hidden states for speculative decoding training. A DFlash2 draft trained with the system achieved a 2.1x serving throughput improvement at concurrency 1.
+* `serving` `multi-modal` `offloading` [TokenBox: Reusing Vision Tokens for Fast and Efficient VLM Serving](http://arxiv.org/abs/2612.40534v1)
+  > **TL;DR**: Investigates how to improve serving efficiency for Vision-Language Models by reusing computations. Proposes TokenBox, which manages a unified cache of vision tokens and KV caches, dynamically allocating storage. Achieves up to 45.6% lower mean TTFT and 1.9x higher goodput.
+* `serving` `agent` `RL` [RSI-Scale: Evolving Agentic Data Synthesis Systems at Scale in Minutes](http://arxiv.org/abs/2612.40527v1)
+  > **TL;DR**: Addresses the challenge of evolving scheduling policies for agentic data synthesis workloads. Proposes RSI-Scale, a framework combining a JIT policy runtime and a fast simulator for online policy updates. Achieves 1.11-4.64x higher throughput than baselines and evolves policies in 1.5-2.2 minutes per iteration.
+* `serving` `kernel` `offloading` [PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs](http://arxiv.org/abs/2612.40521v1)
+  > **TL;DR**: Proposes PlateauTree, a hardware-aligned draft-tree speculative decoding runtime for Ascend NPUs that minimizes HBM usage via tile-aware tree expansion and on-chip KV verification. Reduces speculative decoding HBM usage by up to 63.8x vs. state snapshots and boosts throughput by up to 15.7%.
+* `serving` `offloading` `kernel` [The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache](http://arxiv.org/abs/2612.40502v1)
+  > **TL;DR**: Addresses the KV cache memory bottleneck in long-context LLM inference. Proposes compressing a token's KV cache layers 64-72x into a shared 2KB int4 code, accessed via a fused Triton kernel. Achieves 7.9-9.0x faster decoding and enables 21-32x larger batches on a 24GB GPU with <1.2% accuracy drop.
+* `serving` `offloading` [Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed](http://arxiv.org/abs/2612.40458v1)
+  > **TL;DR**: Presents Rivus, a system for serving LLMs with KV cache offloaded to remote CPU memory. It uses RDMA optimizations and transfer-compute overlap to minimize fragmentation and interference. Achieves near-local GPU performance (95.4-99.7%) and up to 19.9x lower TTFT compared to baselines.
+* `training` `kernel` `serving` [Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms](http://arxiv.org/abs/2612.40290v1)
+  > **TL;DR**: Proposes SubCubic-LLM, a system using algorithmically faster sub-cubic (Strassen-like) matrix multiplication to accelerate LLM training and inference. It integrates quantization, kernel fusion, and communication overlap optimizations. Reduces training time by up to 12% and inference latency by up to 28% with negligible accuracy loss.
+* `video` `serving` `offloading` [Everett: Exact and Efficient State Restoration for Autoregressive World Models](http://arxiv.org/abs/2612.40198v1)
+  > **TL;DR**: Proposes Everett, an inference system for autoregressive world models that enables efficient, bitwise-exact state rollback. Logs minimal input tensors per chunk and uses adaptive state materialization across memory tiers. Achieves up to 11x lower time-to-first-frame while maintaining exact restoration.
+* `serving` `offloading` [REFORGE: \underline{Re}thinking KV Management \underline{for} Efficient \underline{Ge}nerative Recommendation Serving](http://arxiv.org/abs/2612.40988v1)
+  > **TL;DR**: Addresses inefficient KV cache management for generative recommendation serving. Proposes REFORGE, which separates action-KV and item-KV handling via selective reuse, hybrid caching, and NPU optimization. Achieves 3.035x higher throughput compared to full KV caching.
+* `agentic` `offloading` `storage` [Rill: Reclaiming Memory from Live Agent MicroVMs](http://arxiv.org/abs/2612.40713v1)
+  > **TL;DR**: How to reclaim memory from idle agent microVMs without penalizing subsequent tool calls. Rill is a guest-host memory manager using MGLRU, compressed log write-back, and layout-aware handoff to coalesce huge pages. Reduces WebArena shell p99 latency from 171.0s to 78.9s and eliminates timeouts.
+* `serving` `offloading` `kernel` [Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed](http://arxiv.org/abs/2612.40458v1)
+  > **TL;DR**: Presents Rivus, a distributed KV cache framework to serve remote CPU-memory-resident cache at near-local GPU speed. Utilizes kernel-level optimizations to eliminate RDMA fragmentation, overlap transfers with computation, and a control plane for scheduling. Achieves up to 19.9x lower TTFT and 3.13x higher prefill throughput compared to baselines.
+
 ### 2026-12-23
 * `serving` `hardware` `kernel` [Characterizing and Optimizing LLM Serving on Chiplet GPUs](http://arxiv.org/abs/2612.39729v1)
   > **TL;DR**: Explores LLM serving performance anomalies on chiplet-based GPUs. Proposes a chiplet-aware serving system with transport selection, hardware-aware coordination, and topology-aware placement. Achieves up to 5.08x higher throughput and eliminates runtime crashes compared to a baseline.
