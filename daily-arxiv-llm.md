@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2191-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.27-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2209-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.28-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,50 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-28
+* `edge` `serving` `offloading` [Characterizing and Exploiting Dispatch Regimes in Heterogeneous On-Device LLM Inference](http://arxiv.org/abs/2612.44062v1)
+  > **TL;DR**: Addresses how to efficiently dispatch LLM inference requests across heterogeneous on-device processors. Proposes a regime-aware dispatcher that uses an offline profile map to select execution paths, minimizing prediction overhead. Achieves total cost within 3.6% of the per request optimum versus 8.7% for the best fixed path.
+
+### 2026-12-27
+* `serving` `offloading` [The Convexity Law of Prefix Caching: The Price of Prefix-Closure, Throughput-Tail-Latency Tradeoffs, and Competitive Eviction](http://arxiv.org/abs/2612.43476v1)
+  > **TL;DR**: Investigates the fundamental performance penalty imposed by prefix-closure in LLM KV cache systems. Analyzes offline-optimal algorithms and proposes Gap-APL for eviction, proving competitive ratios. Achieves +11.79 percentage points in cache space reuse (CSR) and -39.6% in 99th percentile latency over LRU.
+* `serving` `offloading` `kernel` [Shallow-Recompute, Deep-Offload: The Telescoping Value Law and Contiguous Split Architecture for Multi-Tier LLM Prefix Caching](http://arxiv.org/abs/2612.43473v1)
+  > **TL;DR**: Addresses inefficiency in multi-tier KV-cache offloading by proposing ContigSplit, which separates shallow recomputation on GPU from deep segment offloading to SSD. Achieves up to 53.49 percentage point improvement in cache utility (NetLSR) and reduces SSD writes by 87.8-99.5%.
+* `serving` `training` `networking` [Plait: Keeping LLM Inference Alive Across Accelerator Vendors and Pipeline Layouts](http://arxiv.org/abs/2612.43396v1)
+  > **TL;DR**: Addresses LLM inference continuity when a worker fails and is replaced by a different accelerator vendor. Proposes Plait, which uses remote checkpoints and local undo images for state restoration across pipeline layout changes. Achieves median recovery time of 4.71s with state transfer vs. 33.26s with restart.
+* `serving` `offloading` `kernel` [Vulformer: Memory-Adaptive LLM Inference through Joint Buffer Resizing and CPU-GPU Execution](http://arxiv.org/abs/2612.43328v1)
+  > **TL;DR**: Proposes a memory-adaptive architecture for LLM inference that dynamically resizes KV caches and computational workspaces using contiguous buffers. Enables CPU execution for attention when GPU memory is insufficient and out-of-order layer execution. Achieves a 22.6% reduction in total execution time with concurrent buffer maintenance.
+* `serving` `agent` `offloading` [FreeInference: Serving Agents, with Agents, for Free](http://arxiv.org/abs/2612.43282v1)
+  > **TL;DR**: Presents HybridInference, an open-source serving gateway for cost-free LLM inference, combining local engines with elastic external capacity to serve agentic workloads. The system, sustaining a public service with 19M+ requests, reveals agent serving challenges like bursty prefill relative to engine startup times.
+* `training` `kernel` [SMCCL: Multi-Rank NCCL on a Single GPU](http://arxiv.org/abs/2612.43155v1)
+  > **TL;DR**: Presents SMCCL, a system for running unmodified NCCL collective communication algorithms on a single GPU by virtualizing ranks onto different SMs. It enables testing and debugging complex parallel training setups like data/tensor/pipeline parallelism on one GPU. Validated with GPT training, achieving bit-identical results to multi-GPU NCCL.
+
+### 2026-12-26
+* `agent` `serving` `offloading` [The Intelligence Control Plane: Optimizing Intelligence per Joule and per Dollar for Agentic Tasks](http://arxiv.org/abs/2612.42955v1)
+  > **TL;DR**: Proposes the Intelligence Control Plane, an agentic task serving system employing local-first escalation to optimize cost (dollars) and energy (joules) per completed task. Key method routes failed tasks from local models to more powerful open-weight or provider models. Achieves 86.3% task completion at 53x lower cost than a high-end provider anchor.
+* `edge` `networking` `serving` [LeanRAN: Toward Energy-Efficient Convergence of Wireless and AI Services on Shared 6G Infrastructure](http://arxiv.org/abs/2612.42657v1)
+  > **TL;DR**: Addresses the energy inefficiency of AI-RAN systems by performing radio processing directly on sparse physical path representations, bypassing dense CSI. LeanRAN reduces GPU radio processing time by ~50% and energy by 41-53%, improving concurrent LLM throughput by up to 45%.
+* `agent` `kernel` `training` [SUPACODER: A Biren GPU Kernel Agent with Execution-Feedback Reinforcement Learning](http://arxiv.org/abs/2612.42596v1)
+  > **TL;DR**: Presents SUPACODER, an LLM-based agent for generating correct GPU kernels for a specialized programming model. Trains a model with SFT and execution-feedback RL to produce compilable and functionally correct code. Increases compilation pass rate from 20.63% to 74.38% on test tasks.
+* `storage` `hardware` `training` [CGIO: Coexistence of CPU- and GPU-Initiated I/O on a Single NVMe Namespace](http://arxiv.org/abs/2612.42535v1)
+  > **TL;DR**: Addresses data corruption from uncoordinated CPU/GPU I/O to a single NVMe namespace. Proposes CGIO, a dual-sovereignty protocol with reservation gates and cache invalidation. Achieves 7.8x faster GPU-direct checkpointing vs. torch.save in a live GPT-2 training run.
+
+### 2026-12-25
+* `serving` `agentic` `offloading` [Hardware Cliffs and the Limits of State Exposure: Serving Multi-Turn LLM Agents under Connect-and-Manage Power Envelopes](http://arxiv.org/abs/2612.42181v1)
+  > **TL;DR**: Presents a framework for auditing power flexibility in multi-turn LLM agent serving. Measures power and performance impact of actions like KV cache restriction and GPU staggering against contracts. Finds restricting KV cache increases energy per completed agent by 2.4-2.87x on RTX 6000 Ada.
+* `serving` `networking` [Minimizing Queueing Externality for Prefill Routing in Disaggregated LLM Serving](http://arxiv.org/abs/2612.41966v1)
+  > **TL;DR**: Proposes QuadDrift, a prefill routing policy for disaggregated LLM serving that minimizes queueing externality by selecting instances to minimize the increase in sum of squared backlogs. Achieves up to 92.6% reduction in P90 Time To First Token (TTFT) compared to baselines.
+* `training` `multi-modal` `MoE` [InvisiViT: Disaggregated VLM Pretraining at Near-LLM Speed](http://arxiv.org/abs/2612.41953v1)
+  > **TL;DR**: Addresses the efficiency gap between disaggregated and co-located VLM pretraining. Proposes InvisiViT, which exploits asymmetries in VLMs to decouple and overlap vision/text computation via activation reconstruction and microbatch repacking. Achieves up to 1.56x higher throughput than disaggregated baselines.
+* `serving` `offloading` [Who Moved My Decode Memory? Recovering Lost KV Cache in Disaggregated LLM Serving](http://arxiv.org/abs/2612.41918v1)
+  > **TL;DR**: Proposes MemStretch to reduce wasted KV cache memory in disaggregated LLM serving by optimizing prefill-to-decode handoff. The system uses coordinated decisions for backfilling, deferred allocation, and overlapped KV transfer. Reclaims 69% of wasted capacity, increasing throughput by 29.2% and reducing TTFT by 30.8%.
+* `serving` `offloading` `networking` [Beyond the PCIe Bottleneck: Attaching a KV Cache Memory Pool to the Scale-Up Fabric](http://arxiv.org/abs/2612.41702v1)
+  > **TL;DR**: Addresses the bandwidth bottleneck of offloading KV cache via the PCIe host path. Proposes Tianqu, a fabric-attached KV cache memory pool with a Memory Bridge Unit and optimized data paths. Achieves 7.5x higher bandwidth (110 GB/s) and reduces prefill latency by up to 56% compared to host-path offloading.
+* `serving` `kernel` [Batch-Invariant LLM Serving by Fixing the Reduction Order in GPU Kernels](http://arxiv.org/abs/2612.41668v1)
+  > **TL;DR**: Presents Goyo, a system for batch-invariant LLM serving. It fixes numerical reduction orders in GPU kernels (GeMM, Attention, AllReduce) to ensure identical outputs across batch sizes. Retains at least 89% of vLLM's throughput while eliminating output variance.
+* `RL` `training` `kernel` [Tarot: Optimizing RL Post-Training with Predictive Filter and Group-Utility-Aware Scheduler](http://arxiv.org/abs/2612.41639v1)
+  > **TL;DR**: Addresses inefficient rollout in RL post-training where uninformative groups are discarded after generation. Proposes Tarot, a system with a predictive filter and group-utility-aware scheduler to discard useless groups early. Reduces end-to-end training time by 1.52x while preserving accuracy.
+
 ### 2026-12-24
 * `training` `sparse` [PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training](http://arxiv.org/abs/2612.40826v1)
   > **TL;DR**: Presents PanPipe, a sequence pipeline parallelism framework for long-context LLM training that handles heterogeneity from various attention mechanisms. It uses a bi-level solver with a unified cost model to minimize the 1F1B slot-duration bound. Achieves up to 1.45x speedup over Megatron.
