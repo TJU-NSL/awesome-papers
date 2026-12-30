@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-2209-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.28-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-2219-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.29-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -20,6 +20,28 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking` `Agent` `GUI`
 
 ---
+### 2026-12-29
+* `edge` `serving` `networking` [ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration](http://arxiv.org/abs/2612.47152v1)
+  > **TL;DR**: Proposes ARISE, a full-stack resource management framework for co-locating RAN and AI workloads (like LLMs) on shared GPU edge infrastructure. It introduces dynamic, isolation-aware multiplexing and an energy-efficient placement algorithm. Achieves a 6.3x larger KV cache for a co-located LLM and reduces power consumption by 28-44%.
+* `serving` `offloading` `kernel` [ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090](http://arxiv.org/abs/2612.47041v1)
+  > **TL;DR**: Presents ZeroLattice, a C++/CUDA engine for high-throughput inference of a 95B MoE model on a memory-constrained GPU. It combines mixed-precision compression, KV-cache sparsity, and a speculative drafter to avoid weight offloading, achieving 320-333 tok/s decode and 2M-token context on a single 32GB GPU.
+* `serving` `kernel` `offloading` [Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models](http://arxiv.org/abs/2612.46794v1)
+  > **TL;DR**: Proposes ROLM, a method to reduce the KV cache read traffic for looped language models during inference. It reuses a single KV cache read across multiple loops by treating context chunks as experts and selectively routing queries, eliminating redundant reads. In vLLM, it reduces attention memory traffic to 15% and speeds up decode steps by up to 3.3x.
+* `diffusion` `serving` `quantization` [Tandem: A Unified-Memory Dual-Engine Inference System for MiniMax-H3-Image on AMD Ryzen AI MAX+ 395](http://arxiv.org/abs/2612.46549v1)
+  > **TL;DR**: Presents Tandem, a dual-engine inference system for a quantized diffusion transformer, optimizing for AMD Ryzen AI hardware. It co-designs a scheduler, memory mapping, and custom GEMM kernels for the iGPU and NPU, reducing cold-start generation time by up to 12.46x at 1024x1024 resolution compared to a baseline.
+* `agent` `networking` `edge` [DistriMend: LLM Agents for Runtime Repair of Distributed Computing Services in Orbit](http://arxiv.org/abs/2612.46481v1)
+  > **TL;DR**: Proposes DistriMend, a ground-space framework using an LLM agent to diagnose and repair distributed orbital services via intermittent contacts. The agent organizes observations by task dependency to select repairs. Reduces mean cumulative service loss by 66.6% and recovery time by 73.3% versus baselines.
+* `serving` `multi-modal` [LegatoServe: Goodput-Optimized Serving for Real-Time Streaming Text-to-Speech](http://arxiv.org/abs/2612.46294v1)
+  > **TL;DR**: Investigates how to optimize goodput for real-time streaming text-to-speech (TTS) serving under TTFA and playback SLOs. Proposes LegatoServe, which disaggregates first-audio generation from continuation decoding across GPU pools, allowing large batching. Achieves up to 4.55x higher goodput than baseline monolithic serving.
+* `serving` `kernel` `hardware` [CapsuleGQA: Group-Adaptive Attention Decoding on Multi-HBM Arm SME Servers](http://arxiv.org/abs/2612.46264v1)
+  > **TL;DR**: Optimizes Grouped-query attention (GQA) decoding for LLM inference on servers with Arm SME and multi-HBM. Co-designs group-adaptive KV cache packing (capsules) with hierarchical scheduling to match tile layouts and balance load. Achieves speedups of up to 18.25x over SOTA baseline.
+* `serving` `agent` [Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving](http://arxiv.org/abs/2612.46239v1)
+  > **TL;DR**: Presents Cast, a locality-aware scheduler for multi-agent LLM serving that co-locates agents to maximize KV cache reuse and minimize prefill costs. It uses a cost model to optimize agent grouping and placement. Reduces mean job completion time by up to 42%.
+* `training` `networking` [Moodist: GPU Collectives as CPU-Driven Compiled Plans](http://arxiv.org/abs/2612.45769v1)
+  > **TL;DR**: Proposes moodist, a CPU-driven collective communications library for GPU clusters that uses compiled plans and on-the-fly kernel generation. It achieves geometric-mean speedups of 1.44-1.98x over NCCL and transfers a 671B-parameter model 32x faster than PyTorch DTensor.
+* `serving` `multi-modal` `MoE` [Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving](http://arxiv.org/abs/2612.46239v1)
+  > **TL;DR**: Investigates efficient co-location strategies for multi-agent LLM serving with reusable prefixes and shared experts. Proposes Cast, a system that uses a cost model to group agents based on prefix retention and prefilling demand. Reduces mean call latency by up to 44% compared to Agentix.
+
 ### 2026-12-28
 * `edge` `serving` `offloading` [Characterizing and Exploiting Dispatch Regimes in Heterogeneous On-Device LLM Inference](http://arxiv.org/abs/2612.44062v1)
   > **TL;DR**: Addresses how to efficiently dispatch LLM inference requests across heterogeneous on-device processors. Proposes a regime-aware dispatcher that uses an offline profile map to select execution paths, minimizing prediction overhead. Achieves total cost within 3.6% of the per request optimum versus 8.7% for the best fixed path.
